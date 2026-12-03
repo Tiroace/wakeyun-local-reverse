@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>抖音浏览器</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+        }
+        iframe {
+            width: 100%;
+            height: 100vh;
+            border: none;
+        }
+        .control-panel {
+            position: fixed;
+            top: 10px;
+            right: 10px;
+            z-index: 9999;
+        }
+        .btn {
+            background: #fe2c55;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+            transition: all 0.3s;
+        }
+        .btn:hover {
+            background: #e02045;
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body>
+    <div class="control-panel">
+        <button class="btn" id="openToolsBtn">打开工具面板</button>
+    </div>
+    <iframe id="douyinFrame" src="https://www.douyin.com"></iframe>
+    <script>
+        const { ipcRenderer } = require('electron');
+        
+        document.getElementById('openToolsBtn').addEventListener('click', () => {
+            ipcRenderer.send('open-tools-window');
+        });
+    </script>
+</body>
+</html>

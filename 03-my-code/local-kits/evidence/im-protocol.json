@@ -1,0 +1,155 @@
+{
+  "kit": "im-protocol",
+  "at": "2026-12-03T01:40:25.605Z",
+  "total": 9,
+  "passed": 9,
+  "cases": [
+    {
+      "kit": "im-protocol",
+      "name": "buildMessage 规整文本并带 clientMsgId",
+      "ok": true,
+      "ms": 3,
+      "value": {
+        "type": "text",
+        "text": "你好， 看到你在找同城海鲜",
+        "emoticon": null,
+        "card": null,
+        "clientMsgId": "93e05f46-4da9-428f-96fa-9a3db8745056",
+        "createdAt": 1796262025602
+      }
+    },
+    {
+      "kit": "im-protocol",
+      "name": "buildMessage 超长拒绝 / 空拒绝",
+      "ok": true,
+      "ms": 0,
+      "value": {
+        "empty": true,
+        "tooLong": true
+      }
+    },
+    {
+      "kit": "im-protocol",
+      "name": "signMessage 确定性 + 32 hex",
+      "ok": true,
+      "ms": 0,
+      "value": "6f80c053dd504674c2adb50c765d52f8"
+    },
+    {
+      "kit": "im-protocol",
+      "name": "planSend 生成 6 步点击序列",
+      "ok": true,
+      "ms": 1,
+      "value": {
+        "target": {
+          "secUid": "target-1796262025602",
+          "nickname": ""
+        },
+        "message": {
+          "type": "text",
+          "text": "你好，同城探店合作",
+          "emoticon": null,
+          "card": null,
+          "clientMsgId": "5a1e7a82-b093-44bf-a0ac-f82a4e926ca8",
+          "createdAt": 1796262025602
+        },
+        "sig": "c51b21239aec1cfee991818ccc04ea5a",
+        "steps": [
+          {
+            "action": "open",
+            "selector": "[data-e2e=\"user-profile\"]"
+          },
+          {
+            "action": "click",
+            "selector": "[data-e2e=\"message-btn\"]"
+          },
+          {
+            "action": "wait",
+            "ms": 1200
+          },
+          {
+            "action": "type",
+            "selector": "[contenteditable=\"true\"]",
+            "text": "你好，同城探店合作"
+          },
+          {
+            "action": "assert",
+            "selector": "[contenteditable=\"true\"]",
+            "equals": "你好，同城探店合作"
+          },
+          {
+            "action": "click",
+            "selector": "[data-e2e=\"msg-send-btn\"]"
+          }
+        ],
+        "plannedAt": 1796262025602
+      }
+    },
+    {
+      "kit": "im-protocol",
+      "name": "dryRun 通过且 5 秒内重复发送被拦",
+      "ok": true,
+      "ms": 0,
+      "value": {
+        "first": {
+          "ok": true,
+          "mode": "dry-run",
+          "sig": "d1e69c3c8a309b1eae0e7747712fa70b",
+          "steps": 6,
+          "target": {
+            "secUid": "target-dup-1796262025603",
+            "nickname": ""
+          },
+          "text": "第二次",
+          "at": 1796262025603
+        },
+        "duplicateBlocked": true
+      }
+    },
+    {
+      "kit": "im-protocol",
+      "name": "pbParse 解出 varint/string/嵌套 message",
+      "ok": true,
+      "ms": 0,
+      "value": {
+        "fields": 4,
+        "f1": 150,
+        "f2": "hi"
+      }
+    },
+    {
+      "kit": "im-protocol",
+      "name": "scanImMessagesFromBuffer 抽出会话 id 与文本",
+      "ok": true,
+      "ms": 0,
+      "value": {
+        "conversations": [
+          "0:1:abc123"
+        ],
+        "messages": 1
+      }
+    },
+    {
+      "kit": "im-protocol",
+      "name": "parseConversationListResponse 解出会话列表",
+      "ok": true,
+      "ms": 1,
+      "value": [
+        {
+          "conversationId": "0:1:abc123",
+          "conversationType": 1,
+          "conversationShortId": "abc123"
+        }
+      ]
+    },
+    {
+      "kit": "im-protocol",
+      "name": "解析非法 buffer 不抛错",
+      "ok": true,
+      "ms": 0,
+      "value": {
+        "fields": 0
+      }
+    }
+  ]
+}

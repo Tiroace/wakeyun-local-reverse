@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>线索提醒</title>
+<style>
+  :root{--blue:#2563eb;--text:#0f172a;--text-secondary:#334155;--text-tertiary:#64748b;--surface-secondary:#f4f6fa}
+  html,body{margin:0;padding:0;background:transparent;overflow:hidden;
+    font-family:"PingFang SC","SF Pro Text","Microsoft YaHei UI","微软雅黑","Segoe UI",sans-serif;
+    -webkit-font-smoothing:antialiased;user-select:none}
+  .wrap{padding:8px}
+  .card{box-sizing:border-box;width:262px;height:88px;background:rgba(255,255,255,.98);color:var(--text);border-radius:16px;
+    border:1px solid rgba(15,23,42,.1);box-shadow:0 1px 3px rgba(15,23,42,.06),0 10px 28px rgba(15,23,42,.22);
+    padding:7px 10px 8px;cursor:pointer;display:flex;flex-direction:column;overflow:hidden;animation:in .22s cubic-bezier(.25,.1,.25,1)}
+  .card{transition:opacity .5s ease,transform .5s ease,border-color .15s}
+  .card.fade{opacity:0;transform:translateY(-8px)}
+  .card:hover{border-color:var(--blue)}
+  @keyframes in{from{transform:translateX(26px);opacity:0}to{transform:none;opacity:1}}
+  .brand{display:flex;align-items:center;gap:6px;font-size:10px;font-weight:700;color:var(--text-tertiary);margin-bottom:2px}
+  .brand img{width:12px;height:12px;border-radius:4px}
+  .brand .sp{flex:1}
+  .tag{font-size:10px;font-weight:700;padding:2px 7px;border-radius:5px;border:1px solid;line-height:1.35;white-space:nowrap}
+  .tag.comments{background:#eff6ff;border-color:#bfdbfe;color:#1d4ed8}
+  .tag.fangroups{background:#f5f3ff;border-color:#ddd6fe;color:#6d28d9}
+  .tag.liveroom{background:#fdf2f8;border-color:#fbcfe8;color:#be185d}
+  .tag.dmhub{background:#ecfdf5;border-color:#a7f3d0;color:#047857}
+  .x{width:22px;height:22px;margin:-3px -4px -3px 0;border-radius:50%;box-sizing:border-box;display:flex;align-items:center;justify-content:center;
+    background:var(--surface-secondary);border:1px solid rgba(15,23,42,.1);color:#475569;font-size:15px;line-height:1;font-weight:700;
+    cursor:pointer;flex-shrink:0;transition:background .12s,color .12s,border-color .12s}
+  .x:hover{background:#fee2e2;border-color:#fecaca;color:#dc2626}
+  .x:active{background:#fecaca}
+  .title{font-weight:800;font-size:12px;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:2px}
+  .body{font-size:11px;line-height:1.4;color:var(--text-secondary);white-space:pre-line;word-break:break-all;overflow:hidden;
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+  .row{display:flex;gap:10px;flex:1;min-height:0;align-items:flex-start}
+  .txt{min-width:0;flex:1}
+  .avs{flex-shrink:0;display:flex;flex-direction:column;align-items:center;padding-top:2px}
+  .avs:empty{display:none}
+  .av{width:32px;height:32px;border-radius:50%;object-fit:cover;background:#94a3b8;color:#fff;font-weight:700;font-size:14px;
+    display:flex;align-items:center;justify-content:center;border:2px solid #fff;box-sizing:border-box;box-shadow:0 0 0 1px rgba(15,23,42,.08)}
+  .avs.multi .av{width:22px;height:22px;font-size:10px;margin-top:-7px}
+  .avs.multi .av:first-child{margin-top:0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="card" id="card">
+    <div class="brand"><img src="app-icon.png" alt=""><span>醒云 · 挖客云</span><span class="sp"></span><span class="tag" id="tag"></span><span class="x" id="x" title="关闭">×</span></div>
+    <div class="row">
+      <div class="avs" id="avs"></div>
+      <div class="txt"><div class="title" id="title"></div><div class="body" id="body"></div></div>
+    </div>
+  </div>
+</div>
+<script>
+  const { ipcRenderer } = require('electron');
+  const LABEL = { comments: '评论区线索', fangroups: '粉丝群线索', liveroom: '直播间线索', dmhub: '账号私信' };
+  let src = '';
+  let tid = 0;
+  const $ = (id) => document.getElementById(id);
+  ipcRenderer.on('lead-toast-fade', (_e, on) => document.getElementById('card').classList.toggle('fade', !!on));
+  ipcRenderer.on('lead-toast-data', (_e, d) => {
+    src = d.src || '';
+    tid = d.id || 0;
+    $('tag').className = 'tag ' + src;
+    $('tag').textContent = LABEL[src] || '线索';
+    // 标题去掉前缀「评论区线索 · 」，因为标签里已经有了
+    $('title').textContent = String(d.title || '').replace(/^[^·]*·\s*/, '');
+    $('body').textContent = d.body || '';
+    const list = Array.isArray(d.avatars) ? d.avatars : [];
+    const box = $('avs');
+    box.innerHTML = '';
+    box.className = 'avs' + (list.length > 1 ? ' multi' : '');
+    list.forEach((a) => {
+      const mk = () => {
+        const el = document.createElement('div');
+        el.className = 'av';
+        el.textContent = a.n || '客';
+        return el;
+      };
+      if (a.u) {
+        const img = document.createElement('img');
+        img.className = 'av';
+        img.referrerPolicy = 'no-referrer';
+        img.onerror = () => img.replaceWith(mk());
+        img.src = a.u;
+        box.appendChild(img);
+      } else {
+        box.appendChild(mk());
+      }
+    });
+  });
+  $('card').addEventListener('click', (e) => {
+    if (e.target.id === 'x') { ipcRenderer.send('lead-toast-close', tid); return; }
+    ipcRenderer.send('lead-toast-click', tid);
+  });
+  $('card').addEventListener('mouseenter', () => ipcRenderer.send('lead-toast-hover', tid, true));
+  $('card').addEventListener('mouseleave', () => ipcRenderer.send('lead-toast-hover', tid, false));
+</script>
+</body>
+</html>

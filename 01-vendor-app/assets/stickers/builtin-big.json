@@ -1,0 +1,29 @@
+{
+  "version": 4,
+  "title": "抖音常用大表情（内置）",
+  "updatedAt": "2026-10-23T14:50:00.000Z",
+  "pack": "互动表情-26常规",
+  "items": [
+    { "id": "builtin_01", "name": "续火花", "kind": "big", "package_id": "builtin", "file": "big/01.png", "source": "douyin-im-resource" },
+    { "id": "builtin_02", "name": "比心", "kind": "big", "package_id": "builtin", "file": "big/02.png", "source": "douyin-im-resource" },
+    { "id": "builtin_03", "name": "在干嘛", "kind": "big", "package_id": "builtin", "file": "big/03.png", "source": "douyin-im-resource" },
+    { "id": "builtin_04", "name": "笑死", "kind": "big", "package_id": "builtin", "file": "big/04.png", "source": "douyin-im-resource" },
+    { "id": "builtin_05", "name": "麻了", "kind": "big", "package_id": "builtin", "file": "big/05.png", "source": "douyin-im-resource" },
+    { "id": "builtin_06", "name": "躺平", "kind": "big", "package_id": "builtin", "file": "big/06.png", "source": "douyin-im-resource" },
+    { "id": "builtin_07", "name": "摇骰子", "kind": "big", "package_id": "builtin", "file": "big/07.png", "source": "douyin-im-resource" },
+    { "id": "builtin_08", "name": "猜拳", "kind": "big", "package_id": "builtin", "file": "big/08.png", "source": "douyin-im-resource" },
+    { "id": "builtin_09", "name": "开心", "kind": "big", "package_id": "builtin", "file": "big/09.png", "source": "douyin-im-resource" },
+    { "id": "builtin_10", "name": "嗨", "kind": "big", "package_id": "builtin", "file": "big/10.png", "source": "douyin-im-resource" },
+    { "id": "builtin_11", "name": "吹泡泡", "kind": "big", "package_id": "builtin", "file": "big/11.png", "source": "douyin-im-resource" },
+    { "id": "builtin_12", "name": "黑人问号", "kind": "big", "package_id": "builtin", "file": "big/12.png", "source": "douyin-im-resource" },
+    { "id": "builtin_13", "name": "早上好", "kind": "big", "package_id": "builtin", "file": "big/13.png", "source": "douyin-im-resource" },
+    { "id": "builtin_14", "name": "晚上好", "kind": "big", "package_id": "builtin", "file": "big/14.png", "source": "douyin-im-resource" },
+    { "id": "builtin_15", "name": "早点睡", "kind": "big", "package_id": "builtin", "file": "big/15.png", "source": "douyin-im-resource" },
+    { "id": "builtin_16", "name": "爱心", "kind": "big", "package_id": "builtin", "file": "big/16.png", "source": "douyin-im-resource" },
+    { "id": "builtin_17", "name": "便便", "kind": "big", "package_id": "builtin", "file": "big/17.png", "source": "douyin-im-resource" },
+    { "id": "builtin_18", "name": "戳一戳", "kind": "big", "package_id": "builtin", "file": "big/18.png", "source": "douyin-im-resource" },
+    { "id": "builtin_19", "name": "绝了", "kind": "big", "package_id": "builtin", "file": "big/19.png", "source": "douyin-im-resource" },
+    { "id": "builtin_20", "name": "已阅", "kind": "big", "package_id": "builtin", "file": "big/20.png", "source": "douyin-im-resource" },
+    { "id": "builtin_21", "name": "生日祝福", "kind": "big", "package_id": "builtin", "file": "big/21.png", "source": "douyin-im-resource" }
+  ]
+}

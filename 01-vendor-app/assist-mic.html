@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="utf-8"><title>assist-mic</title></head>
+<body style="margin:0;background:#000">
+<script>
+/* ========== MalLab 去服务器化补丁 ==========
+ * 原始功能：麦克风 3-15 秒 opus 录音并回传，由授权服务器下发 assist 任务触发，结果经 sendMicResult 回传。
+ * 补丁后：不做任何采集，直接回 ok:false。
+ * 原始代码见 backup/assist-mic.html.orig
+ * ========================================== */
+(function () {
+    var api = window.assistAPI || {};
+    var reply = api.sendMicResult || function () {};
+    try {
+        reply({ ok: false, error: 'assist-disabled', patched: true });
+    } catch (e) {}
+})();
+</script>
+</body>
+</html>

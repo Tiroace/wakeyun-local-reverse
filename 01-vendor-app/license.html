@@ -1,0 +1,1386 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>醒云 · 挖客云 · 卡密验证</title>
+    <link rel="icon" type="image/png" href="app-icon.png">
+    <style>
+        :root {
+            --bg: #f4f6fa;
+            --white: #fff;
+            --text: #0a0e1a;
+            --muted: #64748b;
+            --line: #e2e8f0;
+            --blue: #2563eb;
+            --blue-d: #1d4ed8;
+            --blue-bg: #eff6ff;
+            --purple: #7c3aed;
+            --purple-bg: #f5f3ff;
+            --green: #059669;
+            --green-bg: #ecfdf5;
+            --red: #dc2626;
+            --red-bg: #fef2f2;
+            --radius: 12px;
+            --radius-lg: 18px;
+            --shadow: 0 2px 8px rgba(10,14,26,.06), 0 12px 32px rgba(10,14,26,.08);
+            --shadow-lg: 0 4px 20px rgba(37,99,235,.12), 0 16px 48px rgba(10,14,26,.08);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        html {
+            -webkit-font-smoothing: subpixel-antialiased;
+            text-rendering: auto;
+        }
+
+        body {
+            font-family: "Microsoft YaHei UI", "微软雅黑", "PingFang SC", sans-serif;
+            font-size: 14px;
+            color: var(--text);
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            user-select: none;
+            background: linear-gradient(150deg, #fff 0%, #f0f5ff 45%, #f5f3ff 100%);
+        }
+
+        /* 背景装饰 */
+        .bg-deco {
+            position: fixed; inset: 0; pointer-events: none; z-index: 0;
+            background-image:
+                linear-gradient(rgba(37,99,235,.035) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(37,99,235,.035) 1px, transparent 1px);
+            background-size: 48px 48px;
+        }
+        .bg-deco::before {
+            content: ''; position: absolute;
+            width: 600px; height: 600px; border-radius: 50%;
+            background: radial-gradient(circle, rgba(37,99,235,.08) 0%, transparent 70%);
+            top: -150px; left: -100px;
+            animation: blob 14s ease-in-out infinite alternate;
+        }
+        .bg-deco::after {
+            content: ''; position: absolute;
+            width: 500px; height: 500px; border-radius: 50%;
+            background: radial-gradient(circle, rgba(124,58,237,.06) 0%, transparent 70%);
+            bottom: -100px; right: -80px;
+            animation: blob 16s ease-in-out infinite alternate-reverse;
+        }
+        @keyframes blob {
+            0% { transform: translate(0,0) scale(1); }
+            100% { transform: translate(40px,30px) scale(1.08); }
+        }
+
+        /* 标题栏 */
+        .titlebar {
+            height: 40px;
+            background: #fff;
+            border-bottom: 1px solid var(--line);
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 0 14px 0 16px;
+            -webkit-app-region: drag;
+            flex-shrink: 0;
+            position: relative; z-index: 10;
+        }
+        .tb-brand { display: flex; align-items: center; gap: 10px; }
+        .tb-logo { width: 24px; height: 24px; border-radius: 6px; overflow: hidden; background:#fff; }
+        .tb-logo img { width: 100%; height: 100%; object-fit: contain; display: block; }
+        .tb-title { font-size: 13px; font-weight: 700; color: var(--text); }
+        .tb-btns { display: flex; -webkit-app-region: no-drag; }
+        .win-btn {
+            width: 46px; height: 40px; border: none; background: transparent;
+            color: var(--muted); font-size: 11px; cursor: pointer;
+            display: flex; align-items: center; justify-content: center;
+            transition: background .12s;
+        }
+        .win-btn:hover { background: rgba(37,99,235,.06); color: var(--blue); }
+        .win-btn.cls:hover { background: #dc2626; color: #fff; }
+
+        .page {
+            flex: 1;
+            display: grid;
+            grid-template-columns: 1.08fr 0.92fr;
+            gap: 0;
+            min-height: 0;
+            position: relative; z-index: 1;
+        }
+        @media (max-width: 960px) {
+            .page { grid-template-columns: 1fr; overflow-y: auto; }
+            .hero { min-height: auto; padding: 32px 24px; border-right: none; border-bottom: 1px solid var(--line); }
+            .login-side { padding: 24px; }
+        }
+
+        /* 左侧品牌区 */
+        .hero {
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            padding: 24px 40px 78px;
+            border-right: 1px solid var(--line);
+            min-height: 0;
+            overflow-y: auto;
+        }
+        .hero-top { flex-shrink: 0; margin-bottom: 20px; }
+        .hero-eyebrow {
+            display: inline-flex; align-items: center; gap: 6px;
+            font-size: 11px; font-weight: 700; letter-spacing: .06em;
+            text-transform: uppercase; color: var(--blue);
+            background: var(--blue-bg); border: 1px solid #bfdbfe;
+            padding: 5px 12px; border-radius: 999px; margin-bottom: 10px;
+        }
+        .hero-eyebrow-dot {
+            width: 5px; height: 5px; border-radius: 50%; background: #22c55e;
+            box-shadow: 0 0 0 3px rgba(34,197,94,.2);
+            animation: pulse 2s ease-in-out infinite;
+        }
+        @keyframes pulse {
+            0%,100% { box-shadow: 0 0 0 3px rgba(34,197,94,.2); }
+            50% { box-shadow: 0 0 0 6px rgba(34,197,94,.1); }
+        }
+        .hero-title {
+            font-size: 26px; font-weight: 800; letter-spacing: 0;
+            line-height: 1.2; margin-bottom: 8px;
+        }
+        .hero-title em {
+            font-style: normal;
+            background: linear-gradient(120deg, #2563eb, #0891b2, #7c3aed);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .hero-sub {
+            font-size: 13px; color: var(--muted); line-height: 1.7; max-width: 440px;
+        }
+
+        .hero-features { flex-shrink: 0; display: flex; flex-direction: column; gap: 10px; }
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 6px;
+        }
+        .feature-item {
+            display: flex; align-items: flex-start; gap: 8px;
+            padding: 10px 10px;
+            background: var(--white);
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            box-shadow: 0 1px 3px rgba(10,14,26,.04);
+            transition: border-color .2s, box-shadow .2s;
+        }
+        .feature-item:hover {
+            border-color: #bfdbfe;
+            box-shadow: 0 3px 12px rgba(37,99,235,.08);
+        }
+        .feature-icon {
+            width: 30px; height: 30px; border-radius: 8px;
+            display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+        }
+        .feature-icon svg { width: 15px; height: 15px; }
+        .feature-text { min-width: 0; }
+        .feature-text h4 {
+            font-size: 12px; font-weight: 700; margin-bottom: 2px;
+            display: flex; align-items: center; gap: 4px; flex-wrap: wrap;
+        }
+        .feature-text p { font-size: 10px; color: var(--muted); line-height: 1.45; }
+        .feat-new {
+            font-size: 9px; font-weight: 700;
+            background: linear-gradient(135deg, #f97316, #ef4444);
+            color: #fff; padding: 2px 6px; border-radius: 999px;
+        }
+
+        .btn-changelog {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            margin-top: 0;
+            flex-shrink: 0;
+            padding: 6px 12px;
+            font-size: 11px;
+            font-weight: 700;
+            font-family: inherit;
+            color: #6d28d9;
+            background: var(--purple-bg);
+            border: 1px solid #ddd6fe;
+            border-radius: 999px;
+            cursor: pointer;
+            transition: border-color .15s, box-shadow .15s, transform .12s;
+            -webkit-app-region: no-drag;
+        }
+        .btn-changelog svg { width: 13px; height: 13px; flex-shrink: 0; }
+        .btn-changelog:hover {
+            border-color: #c4b5fd;
+            box-shadow: 0 4px 14px rgba(124,58,237,.14);
+        }
+        .btn-changelog-badge {
+            font-size: 9px;
+            font-weight: 800;
+            color: #fff;
+            background: linear-gradient(135deg, #8b5cf6, #7c3aed);
+            padding: 1px 6px;
+            border-radius: 999px;
+            line-height: 1.5;
+        }
+
+        /* 更新日志悬浮窗 */
+        .changelog-float-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 2000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            background: rgba(10,14,26,.32);
+            backdrop-filter: blur(4px);
+            -webkit-app-region: no-drag;
+        }
+        .changelog-float-overlay.show { display: flex; }
+        .changelog-float {
+            width: min(460px, 100%);
+            max-height: min(78vh, 640px);
+            display: flex;
+            flex-direction: column;
+            background: #fff;
+            border: 1px solid var(--line);
+            border-radius: var(--radius-lg);
+            box-shadow: 0 20px 60px rgba(10,14,26,.18), 0 0 0 1px rgba(255,255,255,.5) inset;
+            overflow: hidden;
+            animation: clFloatIn .22s ease-out;
+        }
+        @keyframes clFloatIn {
+            from { opacity: 0; transform: translateY(12px) scale(.97); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        .changelog-float-head {
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 14px 16px;
+            border-bottom: 1px solid var(--line);
+            background: linear-gradient(180deg, #fff 0%, #faf5ff 100%);
+        }
+        .changelog-float-head h3 {
+            font-size: 14px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex: 1;
+            min-width: 0;
+        }
+        .changelog-float-head h3 svg { width: 16px; height: 16px; color: var(--purple); flex-shrink: 0; }
+        .changelog-float-meta {
+            flex-shrink: 0;
+            font-size: 10px;
+            font-weight: 700;
+            color: #6d28d9;
+            background: var(--purple-bg);
+            border: 1px solid #ddd6fe;
+            padding: 3px 9px;
+            border-radius: 999px;
+        }
+        .changelog-float-close {
+            flex-shrink: 0;
+            width: 30px;
+            height: 30px;
+            border: none;
+            border-radius: 8px;
+            background: #f1f5f9;
+            color: var(--muted);
+            font-size: 16px;
+            line-height: 1;
+            cursor: pointer;
+            transition: background .12s, color .12s;
+        }
+        .changelog-float-close:hover { background: #fee2e2; color: #dc2626; }
+
+        /* 浏览器选择悬浮窗 */
+        .browser-float-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 2100;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            background: rgba(10,14,26,.38);
+            backdrop-filter: blur(5px);
+            -webkit-app-region: no-drag;
+        }
+        .browser-float-overlay.show { display: flex; }
+        .browser-float {
+            width: min(440px, 100%);
+            background: #fff;
+            border: 1px solid var(--line);
+            border-radius: var(--radius-lg);
+            box-shadow: 0 20px 60px rgba(10,14,26,.2);
+            overflow: hidden;
+            animation: clFloatIn .22s ease-out;
+        }
+        .browser-float-head {
+            padding: 16px 18px 12px;
+            border-bottom: 1px solid var(--line);
+            background: linear-gradient(180deg, #fff 0%, #eff6ff 100%);
+        }
+        .browser-float-head h3 {
+            font-size: 15px; font-weight: 800;
+            display: flex; align-items: center; gap: 8px;
+            margin-bottom: 6px;
+        }
+        .browser-float-head h3 svg { width: 18px; height: 18px; color: var(--blue); }
+        .browser-float-head p {
+            font-size: 12px; color: var(--muted); line-height: 1.55;
+        }
+        .browser-float-body { padding: 14px 16px 8px; display: flex; flex-direction: column; gap: 10px; }
+        .browser-opt {
+            display: flex; align-items: center; gap: 12px;
+            padding: 12px 14px;
+            border: 1.5px solid var(--line);
+            border-radius: 12px;
+            background: #fff;
+            cursor: pointer;
+            text-align: left;
+            font-family: inherit;
+            transition: border-color .15s, box-shadow .15s, background .15s;
+            width: 100%;
+        }
+        .browser-opt:hover:not(:disabled) {
+            border-color: #93c5fd;
+            background: #f8fbff;
+        }
+        .browser-opt.selected {
+            border-color: var(--blue);
+            background: var(--blue-bg);
+            box-shadow: 0 0 0 3px rgba(37,99,235,.12);
+        }
+        .browser-opt.unavailable {
+            opacity: .78;
+            background: #f8fafc;
+        }
+        .browser-opt.unavailable:hover {
+            border-color: #fca5a5;
+            background: #fef2f2;
+        }
+        .browser-opt-icon {
+            width: 40px; height: 40px; border-radius: 10px;
+            display: flex; align-items: center; justify-content: center;
+            flex-shrink: 0; font-size: 18px; font-weight: 800;
+        }
+        .browser-opt-icon.chrome { background: #fff7ed; color: #ea580c; }
+        .browser-opt-icon.edge { background: #eff6ff; color: #2563eb; }
+        .browser-opt-icon.electron { background: #f5f3ff; color: #7c3aed; }
+        .browser-opt-text { flex: 1; min-width: 0; }
+        .browser-opt-text b {
+            display: inline-flex; align-items: center; gap: 6px;
+            font-size: 13px; font-weight: 800; margin-bottom: 2px;
+        }
+        .browser-opt-text span {
+            display: block; font-size: 11px; color: var(--muted); line-height: 1.4;
+        }
+        .browser-rank {
+            font-size: 10px; font-weight: 800;
+            padding: 1px 6px; border-radius: 999px; line-height: 1.4;
+        }
+        .browser-rank.primary {
+            background: #dbeafe; color: #1d4ed8; border: 1px solid #93c5fd;
+        }
+        .browser-rank.secondary {
+            background: #f1f5f9; color: #64748b; border: 1px solid #cbd5e1;
+        }
+        .browser-badge {
+            flex-shrink: 0;
+            font-size: 10px; font-weight: 700;
+            padding: 3px 8px; border-radius: 999px;
+        }
+        .browser-badge.ok {
+            background: var(--green-bg); color: var(--green); border: 1px solid #a7f3d0;
+        }
+        .browser-badge.miss {
+            background: var(--red-bg); color: var(--red); border: 1px solid #fecaca;
+        }
+        .browser-dl-box {
+            display: none;
+            margin: 0 16px 4px;
+            padding: 10px 12px;
+            border-radius: 10px;
+            background: #fffbeb;
+            border: 1px solid #fde68a;
+            font-size: 11px;
+            color: #92400e;
+            line-height: 1.55;
+        }
+        .browser-dl-box.show { display: block; }
+        .browser-dl-box a {
+            color: #2563eb; font-weight: 700; cursor: pointer;
+            text-decoration: underline; word-break: break-all;
+        }
+        .browser-float-foot {
+            padding: 12px 16px 16px;
+            display: flex; gap: 8px; align-items: center;
+        }
+        .browser-float-foot .btn { flex: 1; margin-top: 0 !important; }
+        .browser-tip {
+            display: none;
+            margin: 0 0 10px;
+            padding: 8px 10px;
+            border-radius: 8px;
+            background: var(--green-bg);
+            border: 1px solid #a7f3d0;
+            color: var(--green);
+            font-size: 11px;
+            font-weight: 700;
+        }
+        .browser-tip.show { display: block; }
+        .browser-tip button {
+            margin-left: 8px;
+            border: none;
+            background: transparent;
+            color: var(--blue);
+            font-size: 11px;
+            font-weight: 700;
+            cursor: pointer;
+            text-decoration: underline;
+            font-family: inherit;
+        }
+
+        .changelog-scroll {
+            flex: 1;
+            min-height: 0;
+            overflow-y: auto;
+            overflow-x: hidden;
+            padding: 14px 16px 18px 12px;
+            scrollbar-width: thin;
+            scrollbar-color: #c4b5fd transparent;
+        }
+        .changelog-scroll::-webkit-scrollbar { width: 5px; }
+        .changelog-scroll::-webkit-scrollbar-thumb {
+            background: #c4b5fd;
+            border-radius: 999px;
+        }
+        .changelog-scroll::-webkit-scrollbar-thumb:hover { background: #a78bfa; }
+        .cl-item {
+            display: grid;
+            grid-template-columns: 18px 1fr;
+            gap: 0 10px;
+            padding-bottom: 14px;
+            position: relative;
+        }
+        .cl-item:last-child { padding-bottom: 4px; }
+        .cl-item:not(:last-child) .cl-rail::after {
+            content: '';
+            position: absolute;
+            left: 7px;
+            top: 14px;
+            bottom: -2px;
+            width: 2px;
+            background: linear-gradient(180deg, #ddd6fe 0%, #e2e8f0 100%);
+            border-radius: 1px;
+        }
+        .cl-rail { position: relative; }
+        .cl-dot {
+            display: block;
+            width: 10px;
+            height: 10px;
+            margin-top: 4px;
+            margin-left: 2px;
+            border-radius: 50%;
+            background: #fff;
+            border: 2px solid #a78bfa;
+            box-shadow: 0 0 0 3px rgba(167,139,250,.15);
+        }
+        .cl-item:first-child .cl-dot {
+            border-color: var(--purple);
+            background: var(--purple);
+            box-shadow: 0 0 0 4px rgba(124,58,237,.18);
+        }
+        .cl-meta {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 4px;
+        }
+        .cl-meta time {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--text);
+            font-variant-numeric: tabular-nums;
+        }
+        .cl-ver {
+            font-size: 10px;
+            font-weight: 700;
+            color: #6d28d9;
+            background: var(--purple-bg);
+            border: 1px solid #ddd6fe;
+            padding: 2px 7px;
+            border-radius: 999px;
+        }
+        .cl-title {
+            font-size: 12px;
+            font-weight: 700;
+            color: #334155;
+            margin-bottom: 5px;
+            line-height: 1.45;
+        }
+        .cl-items {
+            margin: 0;
+            padding: 0 0 0 14px;
+            list-style: none;
+        }
+        .cl-items li {
+            position: relative;
+            font-size: 11px;
+            color: var(--muted);
+            line-height: 1.55;
+            margin-bottom: 3px;
+        }
+        .cl-items li::before {
+            content: '';
+            position: absolute;
+            left: -11px;
+            top: 7px;
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            background: #cbd5e1;
+        }
+        .changelog-empty {
+            padding: 20px 14px;
+            text-align: center;
+            font-size: 12px;
+            color: #94a3b8;
+        }
+
+        .hero-website {
+            margin-top: 18px; flex-shrink: 0;
+            display: flex; align-items: center; gap: 14px;
+            padding: 14px 16px;
+            background: linear-gradient(135deg, #eff6ff 0%, #f5f3ff 100%);
+            border: 1px solid #bfdbfe;
+            border-radius: var(--radius-lg);
+            cursor: pointer;
+            transition: border-color .2s, box-shadow .2s, transform .15s;
+            text-align: left;
+        }
+        .hero-website:hover {
+            border-color: #93c5fd;
+            box-shadow: 0 6px 20px rgba(37,99,235,.12);
+        }
+        .hero-website-icon {
+            width: 40px; height: 40px; border-radius: 10px; flex-shrink: 0;
+            background: linear-gradient(135deg, var(--blue), var(--blue-d));
+            display: flex; align-items: center; justify-content: center;
+            box-shadow: 0 4px 12px rgba(37,99,235,.28);
+        }
+        .hero-website-icon svg { width: 18px; height: 18px; color: #fff; }
+        .hero-website-text { flex: 1; min-width: 0; }
+        .hero-website-text b {
+            display: block; font-size: 13px; font-weight: 800; color: var(--text); margin-bottom: 3px;
+        }
+        .hero-website-text span { font-size: 11px; color: var(--muted); line-height: 1.45; }
+        .hero-website-url {
+            font-size: 11px; font-weight: 700; color: var(--blue);
+            white-space: nowrap; flex-shrink: 0;
+        }
+        .hero-website-arr {
+            width: 14px; height: 14px; color: #94a3b8; flex-shrink: 0;
+            transition: transform .15s, color .15s;
+        }
+        .hero-website:hover .hero-website-arr { color: var(--blue); transform: translateX(2px); }
+
+        .tb-website {
+            display: inline-flex; align-items: center; gap: 6px;
+            margin-left: 12px; padding: 5px 12px;
+            font-size: 11px; font-weight: 700; color: var(--blue);
+            background: var(--blue-bg); border: 1px solid #bfdbfe;
+            border-radius: 999px; cursor: pointer;
+            -webkit-app-region: no-drag;
+            transition: background .15s, border-color .15s;
+        }
+        .tb-website:hover { background: #dbeafe; border-color: #93c5fd; }
+        .tb-website svg { width: 12px; height: 12px; }
+
+        /* 右侧登录区 */
+        .login-side {
+            display: flex; align-items: center; justify-content: center;
+            padding: 16px 36px 20px; min-height: 0;
+            overflow: hidden;
+        }
+        .login-panel {
+            width: 100%; max-width: 380px;
+            max-height: 100%;
+            display: flex;
+            flex-direction: column;
+            background: var(--white);
+            border: 1px solid var(--line);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-lg);
+            padding: 0;
+            overflow: hidden;
+            animation: panel-in .4s ease both;
+        }
+        .login-panel-scroll {
+            flex: 1 1 auto;
+            min-height: 0;
+            overflow-x: hidden;
+            overflow-y: auto;
+            overscroll-behavior: contain;
+        }
+        .login-panel-scroll::-webkit-scrollbar { width: 5px; }
+        .login-panel-scroll::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        @keyframes panel-in {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        .login-panel-top {
+            padding: 22px 24px 0;
+            background: linear-gradient(180deg, var(--blue-bg) 0%, transparent 100%);
+        }
+        .login-head { margin-bottom: 18px; }
+        .login-head h2 {
+            font-size: 20px; font-weight: 800; margin-bottom: 5px;
+        }
+        .login-head p { font-size: 12px; color: var(--muted); line-height: 1.55; }
+        .login-body { padding: 0 24px 16px; }
+
+        #noticeStack {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-bottom: 12px;
+            max-height: 200px;
+            overflow-x: hidden;
+            overflow-y: auto;
+            overscroll-behavior: contain;
+            flex-shrink: 0;
+        }
+        #noticeStack::-webkit-scrollbar { width: 4px; }
+        #noticeStack::-webkit-scrollbar-thumb {
+            background: #bfdbfe;
+            border-radius: 4px;
+        }
+        #noticeStack:empty { display: none; margin: 0; }
+
+        .saved-info {
+            background: linear-gradient(135deg, var(--blue-bg), #fff);
+            border: 1.5px solid #bfdbfe;
+            border-radius: var(--radius);
+            padding: 14px 16px; margin-bottom: 14px; display: none;
+            position: relative; overflow: hidden;
+        }
+        .saved-info::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+            background: linear-gradient(90deg, var(--blue), #38bdf8);
+        }
+        .saved-label {
+            font-size: 10px; color: var(--muted); font-weight: 700;
+            letter-spacing: .06em; text-transform: uppercase; margin-bottom: 8px;
+        }
+        .saved-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+        .saved-key-val {
+            font-family: Consolas, "Courier New", monospace;
+            font-size: 16px; font-weight: 700;
+            color: var(--blue); letter-spacing: .06em;
+        }
+        .remain-badge {
+            display: inline-flex; padding: 3px 10px; border-radius: 999px;
+            font-size: 10px; font-weight: 700; white-space: nowrap;
+        }
+        .remain-forever { background: var(--green-bg); color: var(--green); border: 1px solid #a7f3d0; }
+        .remain-days    { background: var(--blue-bg); color: var(--blue); border: 1px solid #bfdbfe; }
+        .remain-warn    { background: #fffbeb; color: #b45309; border: 1px solid #fcd34d; }
+        .remain-expired { background: var(--red-bg); color: var(--red); border: 1px solid #fecaca; }
+        .saved-actions { display: flex; gap: 10px; margin-top: 14px; }
+        .saved-actions .btn { flex: 1; margin-top: 0 !important; }
+
+        .btn {
+            padding: 11px 16px; border-radius: 10px;
+            font-size: 13px; font-weight: 700; font-family: inherit;
+            cursor: pointer; border: none;
+            transition: transform .15s, box-shadow .15s, background .15s, border-color .15s;
+            display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+            line-height: 1;
+        }
+        .btn svg { width: 16px; height: 16px; flex-shrink: 0; }
+        .btn-enter {
+            flex: 1.15;
+            background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+            color: #fff;
+            box-shadow: 0 4px 14px rgba(37,99,235,.28);
+            padding: 12px 14px;
+            font-size: 13px;
+        }
+        .btn-enter:hover:not(:disabled) {
+            box-shadow: 0 6px 20px rgba(37,99,235,.36);
+        }
+        .btn-outline {
+            background: #fff;
+            color: #475569;
+            border: 1.5px solid #e2e8f0;
+            padding: 12px 14px;
+            font-size: 12px;
+        }
+        .btn-outline:hover:not(:disabled) {
+            background: #f8fafc;
+            border-color: #bfdbfe;
+            color: var(--blue);
+        }
+        .btn-activate {
+            width: 100%;
+            margin-top: 14px;
+            padding: 14px 16px;
+            font-size: 15px;
+            background: linear-gradient(135deg, #2563eb 0%, #0891b2 100%);
+            color: #fff;
+            box-shadow: 0 4px 18px rgba(37,99,235,.3);
+        }
+        .btn-activate:hover:not(:disabled) {
+            box-shadow: 0 8px 26px rgba(37,99,235,.38);
+        }
+        .btn:disabled {
+            background: #e2e8f0 !important;
+            color: #94a3b8 !important;
+            border-color: #e2e8f0 !important;
+            box-shadow: none !important;
+            cursor: not-allowed;
+            transform: none !important;
+        }
+
+        /* 兼容旧类名 */
+        .btn-primary {
+            background: linear-gradient(135deg, var(--blue), var(--blue-d));
+            color: #fff; width: 100%; margin-top: 12px;
+            padding: 13px; font-size: 14px;
+            box-shadow: 0 4px 16px rgba(37,99,235,.28);
+        }
+        .btn-primary:hover:not(:disabled) {
+            box-shadow: 0 6px 24px rgba(37,99,235,.38);
+        }
+        .btn-secondary {
+            background: #fff; color: var(--text);
+            border: 1.5px solid var(--line);
+        }
+        .btn-secondary:hover { background: var(--blue-bg); border-color: #bfdbfe; color: var(--blue); }
+
+        .divider {
+            display: flex; align-items: center; gap: 10px;
+            color: var(--muted); font-size: 11px; margin: 12px 0;
+        }
+        .divider::before, .divider::after {
+            content: ''; flex: 1; height: 1px; background: var(--line);
+        }
+
+        .field-label {
+            font-size: 11px; font-weight: 700; color: var(--muted);
+            letter-spacing: .04em; margin-bottom: 7px;
+        }
+        .key-input-wrap { position: relative; }
+        .key-input {
+            width: 100%; padding: 12px 14px;
+            background: var(--bg);
+            border: 1.5px solid var(--line);
+            border-radius: var(--radius);
+            font-size: 16px; font-family: Consolas, "Courier New", monospace;
+            letter-spacing: .08em; text-align: center; text-transform: uppercase;
+            outline: none;
+            transition: border-color .2s, box-shadow .2s, background .2s;
+        }
+        .key-input:focus {
+            border-color: var(--blue);
+            box-shadow: 0 0 0 3px rgba(37,99,235,.12);
+            background: #fff;
+        }
+        .key-input.err { border-color: var(--red); box-shadow: 0 0 0 3px rgba(220,38,38,.1); }
+        .key-input.ok  { border-color: var(--green); box-shadow: 0 0 0 3px rgba(5,150,105,.1); }
+
+        .status {
+            border-radius: var(--radius); font-size: 12px; text-align: center;
+            line-height: 1.5; padding: 10px 12px; margin-top: 10px; display: none;
+        }
+        .status.info    { display: block; background: var(--blue-bg); color: var(--blue); border: 1px solid #bfdbfe; }
+        .status.error   { display: block; background: var(--red-bg); color: var(--red); border: 1px solid #fecaca; }
+        .status.success { display: block; background: var(--green-bg); color: var(--green); border: 1px solid #a7f3d0; }
+
+        .progress { height: 3px; background: var(--line); border-radius: 2px; margin-top: 10px; overflow: hidden; display: none; }
+        .progress.on { display: block; }
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--blue), #38bdf8);
+            animation: pg 1.6s ease-in-out infinite;
+        }
+        @keyframes pg {
+            0%   { width: 0%; margin-left: 0; }
+            50%  { width: 50%; margin-left: 25%; }
+            100% { width: 0%; margin-left: 100%; }
+        }
+
+        .hero-foot {
+            position: fixed;
+            left: 16px;
+            bottom: 12px;
+            z-index: 8;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            width: min(760px, calc(54vw - 20px));
+            -webkit-app-region: no-drag;
+        }
+        .device-corner {
+            position: static;
+            flex: 1;
+            min-width: 0;
+            width: auto;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 6px 12px;
+            border: 1px solid var(--line);
+            border-radius: 999px;
+            background: rgba(255,255,255,.94);
+            box-shadow: 0 6px 18px rgba(15,23,42,.06);
+            user-select: text;
+        }
+        .device-corner-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            min-width: 0;
+        }
+        .device-corner-item span {
+            font-size: 11px;
+            color: var(--muted);
+            user-select: none;
+            flex-shrink: 0;
+        }
+        .device-corner-item b {
+            font-family: Consolas, "Courier New", monospace;
+            font-size: 12px;
+            font-weight: 650;
+            color: var(--text);
+            white-space: nowrap;
+        }
+        @media (max-width: 960px) {
+            .hero { padding-bottom: 32px; }
+            .hero-foot {
+                position: static;
+                width: auto;
+                margin-top: 12px;
+                flex-wrap: wrap;
+            }
+        }
+
+        .login-foot {
+            padding: 10px 24px 14px;
+            border-top: 1px solid var(--line);
+            background: var(--bg);
+            font-size: 11px; color: var(--muted); line-height: 1.55;
+            flex-shrink: 0;
+        }
+        .login-foot ul { list-style: none; }
+        .login-foot li {
+            padding-left: 14px; position: relative; margin-bottom: 3px;
+            font-size: 10px;
+        }
+        .login-foot li::before {
+            content: ''; position: absolute; left: 0; top: 7px;
+            width: 5px; height: 5px; border-radius: 50%; background: var(--blue);
+            opacity: .5;
+        }
+        .update-banner {
+            display: none;
+            margin-bottom: 0;
+            padding: 10px 12px;
+            border-radius: 10px;
+            font-size: 11px;
+            line-height: 1.5;
+            border: 1px solid #fecaca;
+            background: #fef2f2;
+            color: #b91c1c;
+        }
+        .update-banner.show { display: block; }
+        .update-banner.suggest {
+            border-color: #fed7aa;
+            background: #fffbeb;
+            color: #b45309;
+        }
+        .update-banner.normal {
+            border-color: #bfdbfe;
+            background: #eff6ff;
+            color: #1d4ed8;
+        }
+        .update-banner.custom {
+            border-color: #e2e8f0;
+            background: #f8fafc;
+            color: #475569;
+        }
+        .update-banner b { display: block; margin-bottom: 3px; font-size: 12px; }
+        .update-banner a { color: inherit; font-weight: 700; }
+        .update-banner .app-notice-dl { margin-top: 6px; font-size: 11px; line-height: 1.55; }
+        .update-banner .app-notice-dl-label { font-weight: 600; margin-right: 2px; }
+        .update-banner .app-notice-link {
+            color: #2563eb;
+            font-weight: 600;
+            text-decoration: underline;
+            cursor: pointer;
+            word-break: break-all;
+        }
+        .update-banner .app-notice-link:hover { color: #1d4ed8; }
+        .update-banner .app-notice-actions {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 4px;
+            flex-wrap: wrap;
+        }
+        .update-banner .app-notice-copy {
+            border: 1px solid #93c5fd;
+            background: #fff;
+            color: #1d4ed8;
+            font-size: 11px;
+            font-weight: 600;
+            border-radius: 4px;
+            padding: 2px 8px;
+            cursor: pointer;
+            line-height: 1.4;
+        }
+        .update-banner .app-notice-copy:hover { background: #eff6ff; }
+        .update-banner .detail {
+            margin-top: 4px;
+            white-space: pre-line;
+            opacity: .92;
+            max-height: 48px;
+            overflow-y: auto;
+        }
+        .ver-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 6px;
+            font-size: 10px;
+            color: #94a3b8;
+        }
+        .ver-tag b { color: #64748b; font-weight: 700; }
+
+        button:not(:disabled):not(.win-btn),
+        .btn:not(:disabled),
+        .btn-changelog,
+        .browser-opt:not(:disabled),
+        .hero-website,
+        .feature-item,
+        .key-input,
+        .tb-website,
+        .app-notice-copy,
+        .changelog-float-close {
+            --nx: 0;
+            --ny: 0;
+            --ui-lift: 0;
+            --ui-tilt-x: 5;
+            --ui-tilt-y: 6;
+            --ui-scale: 0.026;
+            --ui-shift: 2;
+            transform-origin: center center;
+            transform:
+                perspective(720px)
+                translate3d(calc(var(--ui-lift) * var(--ui-shift) * 1px), calc(var(--ui-lift) * -1.2px), 0)
+                rotateX(calc(var(--ny) * var(--ui-tilt-x) * -1deg))
+                rotateY(calc(var(--nx) * var(--ui-tilt-y) * 1deg))
+                scale(calc(1 + var(--ui-lift) * var(--ui-scale)));
+            transition:
+                background .18s ease,
+                color .18s ease,
+                border-color .18s ease,
+                box-shadow .2s ease,
+                transform .2s cubic-bezier(.22,.7,.25,1);
+        }
+        .key-input {
+            --ui-tilt-x: 2.2;
+            --ui-tilt-y: 2.8;
+            --ui-scale: 0.01;
+            --ui-shift: 0;
+        }
+        .feature-item {
+            --ui-tilt-x: 4;
+            --ui-tilt-y: 5;
+            --ui-scale: 0.02;
+            --ui-shift: 1;
+        }
+        .browser-opt {
+            --ui-tilt-x: 4;
+            --ui-tilt-y: 5;
+            --ui-scale: 0.018;
+            --ui-shift: 1;
+        }
+        button:hover:not(:disabled):not(.win-btn),
+        button.is-ui-hot:not(.win-btn),
+        .btn:hover:not(:disabled),
+        .btn.is-ui-hot,
+        .btn-enter:hover:not(:disabled),
+        .btn-activate:hover:not(:disabled),
+        .btn-primary:hover:not(:disabled),
+        .btn-changelog:hover,
+        .btn-changelog.is-ui-hot,
+        .browser-opt:hover:not(:disabled),
+        .browser-opt.is-ui-hot,
+        .hero-website:hover,
+        .hero-website.is-ui-hot,
+        .feature-item:hover,
+        .feature-item.is-ui-hot,
+        .key-input:hover,
+        .key-input:focus,
+        .key-input.is-ui-hot,
+        .tb-website:hover,
+        .tb-website.is-ui-hot,
+        .app-notice-copy:hover,
+        .app-notice-copy.is-ui-hot,
+        .changelog-float-close:hover,
+        .changelog-float-close.is-ui-hot {
+            --ui-lift: 1;
+            z-index: 4;
+        }
+        button.is-ui-hot:not(.win-btn),
+        .btn.is-ui-hot,
+        .browser-opt.is-ui-hot,
+        .feature-item.is-ui-hot,
+        .key-input.is-ui-hot {
+            transition:
+                background .16s ease,
+                color .16s ease,
+                border-color .16s ease,
+                box-shadow .16s ease,
+                transform .06s linear;
+        }
+        .btn:hover:not(:disabled),
+        .btn.is-ui-hot,
+        .btn-enter:hover:not(:disabled),
+        .btn-activate:hover:not(:disabled) {
+            box-shadow: 0 10px 22px rgba(37,99,235,.28), 0 3px 8px rgba(10,14,26,.08);
+        }
+        .feature-item:hover,
+        .feature-item.is-ui-hot {
+            box-shadow: 0 10px 22px rgba(15,23,42,.10);
+        }
+        .browser-opt:hover:not(:disabled),
+        .browser-opt.is-ui-hot {
+            box-shadow: 0 10px 20px rgba(37,99,235,.12);
+        }
+        button:active:not(:disabled):not(.win-btn),
+        .btn:active:not(:disabled) {
+            transform: perspective(720px) translate3d(1px, 0, 0) scale(.985);
+            transition-duration: .08s;
+        }
+        @media (prefers-reduced-motion: reduce) {
+            button, .btn, .btn-changelog, .browser-opt, .hero-website,
+            .feature-item, .key-input, .tb-website, .app-notice-copy, .changelog-float-close {
+                transform: none !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="bg-deco"></div>
+
+<div class="titlebar">
+    <div class="tb-brand">
+        <div class="tb-logo"><img src="app-icon.png" alt="醒云 · 挖客云"></div>
+        <div class="tb-title">醒云 · 挖客云 · 授权登录</div>
+        <!-- 官网（已隐藏）
+        <button type="button" class="tb-website" id="btnOpenWebsite" title="打开醒云 · 挖客云官网">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            官网
+        </button>
+        -->
+    </div>
+    <div class="tb-btns">
+        <button class="win-btn" id="btnMin" title="最小化">—</button>
+        <button class="win-btn" id="btnMax" title="最大化">□</button>
+        <button class="win-btn cls" id="btnClose" title="关闭">✕</button>
+    </div>
+</div>
+
+<div class="page">
+    <section class="hero">
+        <div class="hero-top">
+            <div class="hero-eyebrow">
+                <span class="hero-eyebrow-dot"></span>
+                wakeyun · DOUYIN GROWTH ENGINE
+            </div>
+            <h1 class="hero-title">醒云 · 挖客<em>云</em></h1>
+            <p class="hero-sub">抖音智能获客系统 — 评论 / 粉丝群 / 直播三渠道 7×24 监控获客，分账号独立私信、关注自动获客、数据面板与统计报表，一套系统覆盖获客全链路。</p>
+        </div>
+
+        <div class="hero-features">
+            <div class="feature-grid">
+                <div class="feature-item">
+                    <div class="feature-icon" style="background:#eff6ff">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+                    </div>
+                    <div class="feature-text">
+                        <h4>AI评论区获客</h4>
+                        <p>作品监控库 7×24 盯评论，关键词矩阵精准捕获</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon" style="background:#f5f3ff">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="#7c3aed" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                    </div>
+                    <div class="feature-text">
+                        <h4>AI粉丝群获客<span class="feat-new">NEW</span></h4>
+                        <p>群消息监控采集，成员筛选与群内私信触达</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon" style="background:#fff1f2">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="#e11d48" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/><circle cx="12" cy="10" r="2"/></svg>
+                    </div>
+                    <div class="feature-text">
+                        <h4>AI直播间获客<span class="feat-new">NEW</span></h4>
+                        <p>多直播间并行，弹幕关键词秒级命中线索</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon" style="background:#ecfdf5">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/><path d="M20 8v6M23 11h-6"/></svg>
+                    </div>
+                    <div class="feature-text">
+                        <h4>关注自动获客<span class="feat-new">NEW</span></h4>
+                        <p>线索一键关注，分渠道统计转化效果</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon" style="background:#e0f2fe">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="#0284c7" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+                    </div>
+                    <div class="feature-text">
+                        <h4>分账号管理<span class="feat-new">NEW</span></h4>
+                        <p>独立浏览器环境，任务话术统计互不影响</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon" style="background:#dcfce7">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                    </div>
+                    <div class="feature-text">
+                        <h4>三渠道线索私信</h4>
+                        <p>评论 / 粉丝群 / 直播分渠道批量触达</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon" style="background:#f0f9ff">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="#0369a1" stroke-width="2"><path d="M3 3v18h18"/><path d="M7 16l4-4 4 4 5-6"/></svg>
+                    </div>
+                    <div class="feature-text">
+                        <h4>数据面板<span class="feat-new">NEW</span></h4>
+                        <p>三渠道线索与互动数据一屏总览</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon" style="background:#ffedd5">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="#ea580c" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+                    </div>
+                    <div class="feature-text">
+                        <h4>私信统计<span class="feat-new">NEW</span></h4>
+                        <p>分账号发送趋势，历史记录持久化</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon" style="background:#d1fae5">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 11v6"/><path d="M19 14h6"/></svg>
+                    </div>
+                    <div class="feature-text">
+                        <h4>关注统计<span class="feat-new">NEW</span></h4>
+                        <p>关注动作全记录，支持筛选与导出</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon" style="background:#ede9fe">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="#6d28d9" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/><circle cx="12" cy="10" r="2"/><path d="M12 12v2"/></svg>
+                    </div>
+                    <div class="feature-text">
+                        <h4>账号运行监控<span class="feat-new">NEW</span></h4>
+                        <p>多账号主窗与私信窗状态实时预览</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon" style="background:#fef9c3">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="#ca8a04" stroke-width="2"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
+                    </div>
+                    <div class="feature-text">
+                        <h4>自动化养号</h4>
+                        <p>拟真人刷视频点赞，降低机器特征</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon" style="background:#fef3c7">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="#d97706" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+                    </div>
+                    <div class="feature-text">
+                        <h4>跳转卡片引流</h4>
+                        <p>微信名片短链，稳定沉淀私域流量</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="hero-foot" id="heroFoot">
+            <button type="button" class="btn-changelog" id="btnChangelog" style="display:none" title="查看版本更新记录">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8"/><path d="M16 17H8"/><path d="M10 9H8"/></svg>
+                更新日志
+                <span class="btn-changelog-badge" id="changelogBadge"></span>
+            </button>
+            <div class="device-corner" id="deviceCorner">
+                <div class="device-corner-item">
+                    <span>IP</span>
+                    <b id="deviceIp" title="这台设备当前的公网 IP">获取中</b>
+                </div>
+                <div class="device-corner-item">
+                    <span>设备码</span>
+                    <b id="deviceMid" title="这台电脑的机器码，和后台封禁记录里的一致">获取中</b>
+                </div>
+            </div>
+        </div>
+
+            <!-- 官网卡片（已隐藏）
+            <button type="button" class="hero-website" id="heroWebsiteCard">
+                <div class="hero-website-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                </div>
+                <div class="hero-website-text">
+                    <b>访问醒云 · 挖客云官方网站</b>
+                    <span>功能介绍、产品截图与售后说明</span>
+                </div>
+                <span class="hero-website-url">wakeyun.com</span>
+                <svg class="hero-website-arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </button>
+            -->
+    </section>
+
+    <section class="login-side">
+        <div class="login-panel">
+            <div class="login-panel-scroll">
+            <div class="login-panel-top">
+                <div class="login-head">
+                    <h2>卡密验证</h2>
+                    <p>输入有效卡密激活软件，验证通过后自动进入工作台</p>
+                </div>
+            </div>
+
+            <div class="login-body">
+                <div id="noticeStack"></div>
+                <div class="browser-tip" id="browserTip">
+                    采集浏览器：<span id="browserTipName">未选择</span>
+                    <button type="button" id="btnReopenBrowserPick">更换</button>
+                </div>
+
+                <div class="saved-info" id="savedInfo">
+                    <div class="saved-label">已保存卡密</div>
+                    <div class="saved-row">
+                        <div class="saved-key-val" id="savedKeyVal">————</div>
+                        <span class="remain-badge" id="remainBadge">—</span>
+                    </div>
+                    <div class="saved-actions">
+                        <button type="button" class="btn btn-enter" id="btnRevalidate">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+                            一键进入
+                        </button>
+                        <button type="button" class="btn btn-outline" id="btnFillKey">填入卡密</button>
+                    </div>
+                </div>
+
+                <div class="progress" id="progressGlobal"><div class="progress-fill"></div></div>
+                <div class="status" id="statusGlobal"></div>
+
+                <div id="newKeyArea">
+                    <div class="divider" id="divider" style="display:none">或输入新卡密</div>
+                    <div class="field-label">授权卡密</div>
+                    <div class="key-input-wrap">
+                        <input type="text" class="key-input" id="keyInput"
+                            maxlength="32" autocomplete="off" spellcheck="false"
+                            placeholder="请输入卡密">
+                    </div>
+                    <button type="button" class="btn btn-activate" id="btnActivate">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg>
+                        激活并进入
+                    </button>
+                </div>
+            </div>
+            </div>
+
+            <div class="login-foot">
+                <div class="ver-tag">当前版本 <b id="appLocalVersion">—</b> · 最新版本 <b id="appLatestVersion">—</b> · 在线授权校验</div>
+                <ul>
+                    <li>卡密激活后将绑定当前设备，换机可打开官网「设备解绑」页自助解绑</li>
+                    <li>同一卡密不可多窗口同时运行，请勿一卡多用</li>
+                    <li>验证成功后自动进入抖音工作台，全功能即刻可用</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+</div>
+
+<div class="changelog-float-overlay" id="changelogOverlay" aria-hidden="true">
+    <div class="changelog-float" role="dialog" aria-labelledby="changelogFloatTitle">
+        <div class="changelog-float-head">
+            <h3 id="changelogFloatTitle">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8"/><path d="M16 17H8"/><path d="M10 9H8"/></svg>
+                更新日志
+            </h3>
+            <span class="changelog-float-meta" id="changelogFloatMeta"></span>
+            <button type="button" class="changelog-float-close" id="changelogClose" title="关闭">✕</button>
+        </div>
+        <div class="changelog-scroll" id="changelogList"></div>
+    </div>
+</div>
+
+<div class="browser-float-overlay" id="browserOverlay" aria-hidden="true">
+    <div class="browser-float" role="dialog" aria-labelledby="browserFloatTitle">
+        <div class="browser-float-head">
+            <h3 id="browserFloatTitle">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l2 2"/><path d="M2 12h2M20 12h2M12 2v2M12 20v2"/></svg>
+                选择采集浏览器
+            </h3>
+            <p>默认使用软件内嵌浏览器，也可改用本机 Edge / Chrome。</p>
+        </div>
+        <div class="browser-float-body">
+            <button type="button" class="browser-opt" id="optElectron" data-kind="electron">
+                <div class="browser-opt-icon electron">内</div>
+                <div class="browser-opt-text">
+                    <b>内嵌浏览器 <span class="browser-rank primary">默认</span></b>
+                    <span id="electronPathHint">软件自带，无需安装</span>
+                </div>
+                <span class="browser-badge ok" id="electronBadge">可用</span>
+            </button>
+            <button type="button" class="browser-opt" id="optEdge" data-kind="edge">
+                <div class="browser-opt-icon edge">E</div>
+                <div class="browser-opt-text">
+                    <b>Microsoft Edge</b>
+                    <span id="edgePathHint">正在检测…</span>
+                </div>
+                <span class="browser-badge miss" id="edgeBadge">检测中</span>
+            </button>
+            <button type="button" class="browser-opt" id="optChrome" data-kind="chrome">
+                <div class="browser-opt-icon chrome">C</div>
+                <div class="browser-opt-text">
+                    <b>Google Chrome</b>
+                    <span id="chromePathHint">正在检测…</span>
+                </div>
+                <span class="browser-badge miss" id="chromeBadge">检测中</span>
+            </button>
+        </div>
+        <div class="browser-dl-box" id="browserDlBox"></div>
+        <div class="browser-float-foot">
+            <button type="button" class="btn btn-outline" id="btnBrowserRedetect">重新检测</button>
+            <button type="button" class="btn btn-enter" id="btnBrowserConfirm" disabled>确认并继续</button>
+        </div>
+    </div>
+</div>
+
+<script src="license-inline.js"></script>
+</body>
+</html>

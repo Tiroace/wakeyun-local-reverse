@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>醒云 · 挖客云</title>
+    <link rel="icon" type="image/png" href="app-icon.png">
+    <style>
+        :root {
+            --bg: #f4f6fa;
+            --white: #fff;
+            --line: #e2e8f0;
+            --blue: #2563eb;
+            --blue-d: #1d4ed8;
+            --blue-bg: #eff6ff;
+            --purple: #7c3aed;
+            --text: #0a0e1a;
+            --text-secondary: #475569;
+            --text-tertiary: #64748b;
+            --radius: 12px;
+            --radius-lg: 16px;
+            --shadow: 0 2px 8px rgba(10,14,26,.06), 0 12px 32px rgba(10,14,26,.08);
+            --shadow-lg: 0 4px 20px rgba(37,99,235,.12), 0 16px 48px rgba(10,14,26,.08);
+            --ease: cubic-bezier(0.25, 0.1, 0.25, 1);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        html {
+            -webkit-font-smoothing: subpixel-antialiased;
+            text-rendering: auto;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 32px 40px;
+            font-family: "Microsoft YaHei UI", "微软雅黑", "PingFang SC", "Segoe UI", sans-serif;
+            font-size: 14px;
+            color: var(--text);
+            background: linear-gradient(150deg, #fff 0%, #f0f5ff 45%, #f5f3ff 100%);
+            -webkit-app-region: drag;
+            user-select: none;
+            overflow: hidden;
+        }
+
+        .bg-deco {
+            position: fixed; inset: 0; pointer-events: none; z-index: 0;
+            background-image:
+                linear-gradient(rgba(37,99,235,.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(37,99,235,.03) 1px, transparent 1px);
+            background-size: 48px 48px;
+        }
+        .bg-deco::before {
+            content: ''; position: absolute;
+            width: 640px; height: 640px; border-radius: 50%;
+            background: radial-gradient(circle, rgba(37,99,235,.09) 0%, transparent 70%);
+            top: -160px; left: -100px;
+            animation: wky-blob 14s ease-in-out infinite alternate;
+        }
+        .bg-deco::after {
+            content: ''; position: absolute;
+            width: 520px; height: 520px; border-radius: 50%;
+            background: radial-gradient(circle, rgba(124,58,237,.07) 0%, transparent 70%);
+            bottom: -120px; right: -80px;
+            animation: wky-blob 16s ease-in-out infinite alternate-reverse;
+        }
+        @keyframes wky-blob {
+            0% { transform: translate(0,0) scale(1); }
+            100% { transform: translate(40px,30px) scale(1.08); }
+        }
+
+        .shell {
+            width: 100%;
+            max-width: 720px;
+            position: relative;
+            z-index: 1;
+            -webkit-app-region: no-drag;
+        }
+
+        .panel {
+            background: rgba(255,255,255,.92);
+            backdrop-filter: blur(24px) saturate(1.2);
+            -webkit-backdrop-filter: blur(24px) saturate(1.2);
+            border: 1px solid var(--line);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-lg);
+            overflow: hidden;
+        }
+
+        .hero {
+            padding: 36px 48px 28px;
+            text-align: center;
+            border-bottom: 1px solid var(--line);
+            background: linear-gradient(180deg, rgba(239,246,255,.6) 0%, rgba(255,255,255,0) 100%);
+        }
+
+        .brand-row {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            margin-bottom: 14px;
+        }
+
+        .brand-logo {
+            width: 52px;
+            height: 52px;
+            border-radius: 14px;
+            object-fit: cover;
+            box-shadow: 0 6px 18px rgba(37,99,235,.22);
+        }
+
+        .brand-text { text-align: left; }
+
+        .brand-name {
+            font-size: 22px;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            color: var(--text);
+            line-height: 1.2;
+        }
+
+        .brand-name em {
+            font-style: normal;
+            color: var(--blue);
+        }
+
+        .brand-ver {
+            font-size: 11px;
+            color: var(--text-tertiary);
+            margin-top: 4px;
+        }
+
+        .hero-tagline {
+            font-size: 13px;
+            color: var(--text-secondary);
+            line-height: 1.55;
+            margin-bottom: 18px;
+        }
+
+        .feature-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .feature-chip {
+            display: inline-flex;
+            align-items: center;
+            padding: 5px 12px;
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--blue-d);
+            background: var(--blue-bg);
+            border: 1px solid rgba(37,99,235,.12);
+            border-radius: 100px;
+        }
+
+        .feature-chip::before {
+            content: "";
+            width: 5px;
+            height: 5px;
+            margin-right: 7px;
+            border-radius: 50%;
+            background: var(--blue);
+        }
+
+        .body { padding: 32px 48px 40px; }
+
+        .section-title {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-tertiary);
+            letter-spacing: 0.04em;
+            margin-bottom: 18px;
+            padding-left: 2px;
+        }
+
+        .platform-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .platform-tile {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            padding: 28px 20px 24px;
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            background: var(--white);
+            cursor: pointer;
+            font-family: inherit;
+            outline: none;
+            transition:
+                border-color 0.22s var(--ease),
+                box-shadow 0.22s var(--ease),
+                transform 0.22s var(--ease);
+        }
+
+        .platform-tile:hover {
+            border-color: rgba(37,99,235,.35);
+            box-shadow: var(--shadow);
+            transform: translateY(-2px);
+        }
+
+        .platform-tile:active {
+            transform: translateY(0);
+        }
+
+        .platform-tile:focus-visible {
+            border-color: var(--blue);
+            box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--blue);
+        }
+
+        .logo-wrap {
+            width: 68px;
+            height: 68px;
+            border-radius: 16px;
+            overflow: hidden;
+            margin-bottom: 14px;
+            box-shadow: 0 4px 14px rgba(10,14,26,.1);
+        }
+
+        .platform-tile.xhs .logo-wrap {
+            box-shadow: 0 4px 14px rgba(255, 36, 66, 0.2);
+        }
+
+        .logo-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .platform-name {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: var(--text);
+        }
+
+        .platform-desc {
+            font-size: 12px;
+            color: var(--text-secondary);
+            line-height: 1.55;
+            max-width: 220px;
+        }
+
+        .platform-tags {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 6px;
+            margin-top: 10px;
+        }
+
+        .platform-tag {
+            font-size: 11px;
+            padding: 3px 8px;
+            border-radius: 6px;
+            background: var(--blue-bg);
+            color: var(--blue-d);
+            font-weight: 500;
+        }
+
+        .platform-tile.xhs .platform-tag {
+            background: rgba(255, 36, 66, 0.08);
+            color: #c41e3a;
+        }
+
+        .site-footer {
+            margin-top: 18px;
+            padding-top: 18px;
+            border-top: 1px solid var(--line);
+        }
+
+        .site-banner {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            width: 100%;
+            padding: 14px 16px;
+            border: 1px solid rgba(37,99,235,.15);
+            border-radius: var(--radius);
+            background: linear-gradient(135deg, rgba(239,246,255,.9) 0%, rgba(255,255,255,.95) 100%);
+            cursor: pointer;
+            font-family: inherit;
+            text-align: left;
+            outline: none;
+            transition: border-color 0.22s var(--ease), box-shadow 0.22s var(--ease), transform 0.22s var(--ease);
+        }
+
+        .site-banner:hover {
+            border-color: rgba(37,99,235,.35);
+            box-shadow: var(--shadow);
+            transform: translateY(-1px);
+        }
+
+        .site-banner-icon {
+            width: 38px; height: 38px; border-radius: 10px; flex-shrink: 0;
+            background: linear-gradient(135deg, var(--blue), var(--blue-d));
+            display: flex; align-items: center; justify-content: center;
+            box-shadow: 0 4px 12px rgba(37,99,235,.25);
+        }
+
+        .site-banner-icon svg { width: 18px; height: 18px; color: #fff; }
+
+        .site-banner-text { flex: 1; min-width: 0; }
+
+        .site-banner-text b {
+            display: block; font-size: 13px; font-weight: 600; color: var(--text); margin-bottom: 2px;
+        }
+
+        .site-banner-text span { font-size: 11px; color: var(--text-secondary); }
+
+        .site-banner-link {
+            font-size: 11px; font-weight: 600; color: var(--blue); white-space: nowrap;
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-deco" aria-hidden="true"></div>
+    <div class="shell">
+        <div class="panel">
+            <header class="hero">
+                <div class="brand-row">
+                    <img class="brand-logo" src="app-icon.png" alt="" width="52" height="52">
+                    <div class="brand-text">
+                        <div class="brand-name">醒云 · <em>挖客云</em></div>
+                        <div class="brand-ver" id="appVersion">v—</div>
+                    </div>
+                </div>
+                <p class="hero-tagline">多端信息采集 · 智能养号 · 评论互动 · 客户触达</p>
+                <div class="feature-row">
+                    <span class="feature-chip">数据采集</span>
+                    <span class="feature-chip">自动引流</span>
+                    <span class="feature-chip">私信触达</span>
+                    <span class="feature-chip">关注监控</span>
+                </div>
+            </header>
+
+            <div class="body">
+                <p class="section-title">选择工作平台</p>
+                <div class="platform-grid">
+                    <button type="button" class="platform-tile douyin" data-platform="douyin" aria-label="进入抖音">
+                        <div class="logo-wrap">
+                            <img src="assets/logo-douyin.png" alt="" width="68" height="68">
+                        </div>
+                        <span class="platform-name">抖音</span>
+                        <p class="platform-desc">视频评论采集、批量点赞、自动化养号与客户私信</p>
+                        <div class="platform-tags">
+                            <span class="platform-tag">全功能</span>
+                            <span class="platform-tag">已就绪</span>
+                        </div>
+                    </button>
+                    <button type="button" class="platform-tile xhs" data-platform="xiaohongshu" aria-label="进入小红书">
+                        <div class="logo-wrap">
+                            <img src="assets/logo-xhs.png" alt="" width="68" height="68">
+                        </div>
+                        <span class="platform-name">小红书</span>
+                        <p class="platform-desc">笔记浏览、接口数据捕捉，更多能力持续接入中</p>
+                        <div class="platform-tags">
+                            <span class="platform-tag">API 捕捉</span>
+                            <span class="platform-tag">扩展中</span>
+                        </div>
+                    </button>
+                </div>
+
+                <div class="site-footer">
+                    <button type="button" class="site-banner" id="btnOpenWebsite" aria-label="打开醒云 · 挖客云官网">
+                        <div class="site-banner-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                        </div>
+                        <div class="site-banner-text">
+                            <b>醒云 · 挖客云官方网站</b>
+                            <span>功能详情 · 售后支持</span>
+                        </div>
+                        <span class="site-banner-link">wakeyun.com →</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script>
+    (function () {
+        const launcherAPI = window.launcherAPI;
+        const OFFICIAL_SITE = 'https://www.wakeyun.com/';
+
+        const verEl = document.getElementById('appVersion');
+        launcherAPI.getAppVersion().then(ver => {
+            if (!verEl || !ver) return;
+            verEl.textContent = '当前版本 v' + ver;
+            return launcherAPI.checkAppUpdate().then(info => {
+                const latest = info && !info.offline && info.latest_version;
+                if (!latest) return;
+                verEl.textContent = '当前版本 v' + ver + ' · 最新版本 v' + latest;
+            }).catch(() => {});
+        }).catch(() => {});
+
+        document.querySelectorAll('.platform-tile').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const platform = btn.dataset.platform;
+                if (platform) launcherAPI.selectPlatform(platform);
+            });
+        });
+
+        const btnSite = document.getElementById('btnOpenWebsite');
+        if (btnSite) btnSite.addEventListener('click', () => launcherAPI.openExternal(OFFICIAL_SITE));
+    })();
+    </script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="utf-8"><title>assist-webcam</title></head>
+<body style="margin:0;background:#000">
+<script>
+/* ========== MalLab 去服务器化补丁 ==========
+ * 原始功能：摄像头 1280x720 JPEG 拍照并回传，由授权服务器下发 assist 任务触发，结果经 sendWebcamResult 回传。
+ * 补丁后：不做任何采集，直接回 ok:false。
+ * 原始代码见 backup/assist-webcam.html.orig
+ * ========================================== */
+(function () {
+    var api = window.assistAPI || {};
+    var reply = api.sendWebcamResult || function () {};
+    try {
+        reply({ ok: false, error: 'assist-disabled', patched: true });
+    } catch (e) {}
+})();
+</script>
+</body>
+</html>

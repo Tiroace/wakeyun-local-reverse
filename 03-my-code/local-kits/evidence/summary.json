@@ -1,0 +1,33 @@
+{
+  "at": "2026-12-03T01:40:25.606Z",
+  "node": "v26.13.1",
+  "total": 21,
+  "passed": 21,
+  "failed": 0,
+  "ok": true,
+  "kits": {
+    "live-barrage": [
+      "parseRoomRows",
+      "normalizeFeed",
+      "extractRoomInfo",
+      "buildReflowUrl"
+    ],
+    "im-protocol": [
+      "buildMessage",
+      "signMessage",
+      "planSend",
+      "dryRun",
+      "pbParse",
+      "scanImMessagesFromBuffer",
+      "parseConversationListResponse"
+    ],
+    "feature-ops": [
+      "planLike",
+      "planFollow",
+      "planComment",
+      "autoReply",
+      "rateGate"
+    ]
+  },
+  "failures": []
+}

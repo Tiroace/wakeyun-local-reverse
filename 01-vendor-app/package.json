@@ -1,0 +1,19 @@
+{
+  "name": "wakeyun",
+  "version": "5.5.1",
+  "description": "醒云 · 挖客云 — 抖音智能获客系统",
+  "main": "main.js",
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "exceljs": "^4.4.0",
+    "https-proxy-agent": "^7.0.6",
+    "playwright-core": "^1.60.0",
+    "qrcode": "^1.5.4",
+    "sm-crypto": "^0.5.4",
+    "socks-proxy-agent": "^8.0.5",
+    "sql.js": "^1.14.1",
+    "ws": "^8.22.2",
+    "xlsx": "^0.18.5"
+  }
+}

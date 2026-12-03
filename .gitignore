@@ -1,0 +1,10 @@
+node_modules/
+*.exe
+*.7z
+*.zip
+*.log
+profiles/
+evidence/
+*.bak
+*.bak-*
+*.preprobe

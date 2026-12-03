@@ -1,0 +1,14 @@
+{
+  "version": 2,
+  "generatedAt": "2026-11-23T14:06:31.181Z",
+  "files": {
+    "main.js": "5c4ffd7d6f4e07cabe2a57826ab2874191b5571ecfacebd78dbec8a5ed401534",
+    "tools.js": "60c720f470513705fb86308f19a28e005d4444a4e09c7c7648d443ee0b31733e",
+    "tools-xhs.js": "ac25343eeff8bbd0981716554e04e8f41e605eb0a4e04bee9e74d9a5392d5dbe",
+    "runtime-session-coherence.js": "59c82d6399c5da0e4b074a77d814827a989d341a77459f62d92ea5132b71c6af",
+    "guard-keys.js": "166a9b371c2441e4bbf7eb5f859c05f70cde9dd87fa76e8d044d29915678a36f",
+    "core-lease.js": "a85c0907678887e6d377231f1d10b4f7ee68f9626f733d36b9b2138669397953",
+    "rev-guard.js": "b80cb04196f06b952231b871fdd32a41c945f3fe32385b863e4ad2162043d0ed"
+  },
+  "sig": "UKvDWlUKFUsOvZAO93+4jlgufC0CSFMo322bW2f0+JOYzaCM1s8e1iI9MXUEJI6r0G8A+foJ+7khj4YUZbR2ZNUQL/Sri7dc6faD0f3B70mMDfPD58Y5rFiJ8NjpCRuhV+MTrWDdXMJmigiQv2cg1Jms/H0lBUcO7KlzV/hBglOAl02VL3Hy5lUD6wJk+y28w3RRCPjxV82/NhxjhAfAf3x4TQyKdc9LzfvRYq0Mw2XIq64zFLnTTKwv/5FlzH1zmgPqsLxGyF97iwiwZ8HmaX2DiiN7QDwlD29qNgFSZKOfXslwJmYr64QM7ZDopMdRNf8laQMxYI1al2TbdxiOVw=="
+}
