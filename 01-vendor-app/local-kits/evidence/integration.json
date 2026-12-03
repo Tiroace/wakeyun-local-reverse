@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-02T14:04:17.474Z",
+  "at": "2026-12-03T03:30:44.317Z",
   "node": "v26.13.1",
   "app": "C:\\Users\\Administrator\\Desktop\\新建文件夹 (3)\\wakelab\\dist\\package\\resources\\app",
   "logPath": "C:\\wk\\corecall.log",
@@ -13,7 +13,7 @@
       "kit": "live-barrage",
       "fn": "parseRoomRows",
       "ok": true,
-      "ms": 6,
+      "ms": 7,
       "result": [
         {
           "nickname": "小明",
@@ -53,14 +53,14 @@
       "kit": "im-protocol",
       "fn": "buildMessage",
       "ok": true,
-      "ms": 3,
+      "ms": 2,
       "result": {
         "type": "text",
         "text": "你好 同城探店",
         "emoticon": null,
         "card": null,
-        "clientMsgId": "9beebfd2-beee-424a-bf98-819709b14886",
-        "createdAt": 1796220257472
+        "clientMsgId": "794f5064-30d1-4d7f-b679-148dde2c4fd3",
+        "createdAt": 1796268644314
       }
     },
     {
@@ -68,18 +68,18 @@
       "kit": "im-protocol",
       "fn": "dryRun",
       "ok": true,
-      "ms": 1,
+      "ms": 0,
       "result": {
         "ok": true,
         "mode": "dry-run",
-        "sig": "99421f3716bbe856e5389e11e83172e8",
+        "sig": "aaab36a589af0cd31a383baa373de6ea",
         "steps": 6,
         "target": {
           "secUid": "integration-target",
           "nickname": ""
         },
         "text": "集成测试",
-        "at": 1796220257473
+        "at": 1796268644315
       }
     },
     {
@@ -87,7 +87,7 @@
       "kit": "feature-ops",
       "fn": "planFollow",
       "ok": true,
-      "ms": 0,
+      "ms": 1,
       "result": {
         "op": "follow",
         "target": "integration-target",
@@ -117,7 +117,7 @@
       "kit": "feature-ops",
       "fn": "autoReply",
       "ok": true,
-      "ms": 1,
+      "ms": 0,
       "result": {
         "hit": true,
         "rule": "价格",
@@ -146,17 +146,17 @@
     }
   ],
   "logTail": [
-    "[2026-12-02T14:04:17.469Z] CORE_CALL live-barrage.buildReflowUrl args=[\"7350000000000000009\"]",
-    "[2026-12-02T14:04:17.469Z] LOCAL_OK live-barrage.buildReflowUrl => \"https://live.douyin.com/7350000000000000009\"",
-    "[2026-12-02T14:04:17.469Z] CORE_CALL im-protocol.buildMessage args=[{\"text\":\" 你好  同城探店 \"}]",
-    "[2026-12-02T14:04:17.472Z] LOCAL_OK im-protocol.buildMessage => {\"type\":\"text\",\"text\":\"你好 同城探店\",\"emoticon\":null,\"card\":null,\"clientMsgId\":\"9beebfd2-beee-424a-bf98-819709b14886\",\"createdAt\":1796220257472}",
-    "[2026-12-02T14:04:17.472Z] CORE_CALL im-protocol.dryRun args=[{\"target\":{\"secUid\":\"integration-target\",\"nickname\":\"\"},\"message\":{\"type\":\"text\",\"text\":\"集成测试\",\"emoticon\":null,\"card\":null,\"clientMsgId\":\"ae2a6ca2-c0b4-42c0-b51c-46ea114961bc\",\"createdAt\":1796220257472},\"sig\":\"99421f3716bbe856e5389e11e83172e8\",\"steps\":[{\"action\":\"open\",\"selector\":\"[data-e2e=\\\"user-",
-    "[2026-12-02T14:04:17.473Z] LOCAL_OK im-protocol.dryRun => {\"ok\":true,\"mode\":\"dry-run\",\"sig\":\"99421f3716bbe856e5389e11e83172e8\",\"steps\":6,\"target\":{\"secUid\":\"integration-target\",\"nickname\":\"\"},\"text\":\"集成测试\",\"at\":1796220257473}",
-    "[2026-12-02T14:04:17.473Z] CORE_CALL feature-ops.planFollow args=[{\"secUid\":\"integration-target\"}]",
-    "[2026-12-02T14:04:17.473Z] LOCAL_OK feature-ops.planFollow => {\"op\":\"follow\",\"target\":\"integration-target\",\"steps\":[{\"action\":\"open\",\"selector\":\"[data-e2e=\\\"user-profile\\\"]\"},{\"action\":\"click\",\"selector\":\"[data-e2e=\\\"user-follow-btn\\\"]\"},{\"action\":\"wait\",\"ms\":1000}],\"gate\":{\"allowed\":true,\"inHour\":1,\"inDay\":1}}",
-    "[2026-12-02T14:04:17.473Z] CORE_CALL feature-ops.autoReply args=[\"价格多少\",[{\"match\":\"价格\",\"reply\":\"已私信\"}]]",
-    "[2026-12-02T14:04:17.473Z] LOCAL_OK feature-ops.autoReply => {\"hit\":true,\"rule\":\"价格\",\"reply\":\"已私信\"}",
-    "[2026-12-02T14:04:17.474Z] CORE_CALL live-barrage.no_such_method args=[]",
-    "[2026-12-02T14:04:17.474Z] LOCAL_ERR live-barrage.no_such_method LOCAL_METHOD_UNKNOWN unknown method: live-barrage.no_such_method"
+    "[2026-12-03T03:30:44.312Z] CORE_CALL live-barrage.buildReflowUrl args=[\"7350000000000000009\"]",
+    "[2026-12-03T03:30:44.312Z] LOCAL_OK live-barrage.buildReflowUrl => \"https://live.douyin.com/7350000000000000009\"",
+    "[2026-12-03T03:30:44.312Z] CORE_CALL im-protocol.buildMessage args=[{\"text\":\" 你好  同城探店 \"}]",
+    "[2026-12-03T03:30:44.314Z] LOCAL_OK im-protocol.buildMessage => {\"type\":\"text\",\"text\":\"你好 同城探店\",\"emoticon\":null,\"card\":null,\"clientMsgId\":\"794f5064-30d1-4d7f-b679-148dde2c4fd3\",\"createdAt\":1796268644314}",
+    "[2026-12-03T03:30:44.315Z] CORE_CALL im-protocol.dryRun args=[{\"target\":{\"secUid\":\"integration-target\",\"nickname\":\"\"},\"message\":{\"type\":\"text\",\"text\":\"集成测试\",\"emoticon\":null,\"card\":null,\"clientMsgId\":\"7c3baa87-342e-432f-966a-ec4ab34ab69d\",\"createdAt\":1796268644315},\"sig\":\"aaab36a589af0cd31a383baa373de6ea\",\"steps\":[{\"action\":\"open\",\"selector\":\"[data-e2e=\\\"user-",
+    "[2026-12-03T03:30:44.315Z] LOCAL_OK im-protocol.dryRun => {\"ok\":true,\"mode\":\"dry-run\",\"sig\":\"aaab36a589af0cd31a383baa373de6ea\",\"steps\":6,\"target\":{\"secUid\":\"integration-target\",\"nickname\":\"\"},\"text\":\"集成测试\",\"at\":1796268644315}",
+    "[2026-12-03T03:30:44.315Z] CORE_CALL feature-ops.planFollow args=[{\"secUid\":\"integration-target\"}]",
+    "[2026-12-03T03:30:44.316Z] LOCAL_OK feature-ops.planFollow => {\"op\":\"follow\",\"target\":\"integration-target\",\"steps\":[{\"action\":\"open\",\"selector\":\"[data-e2e=\\\"user-profile\\\"]\"},{\"action\":\"click\",\"selector\":\"[data-e2e=\\\"user-follow-btn\\\"]\"},{\"action\":\"wait\",\"ms\":1000}],\"gate\":{\"allowed\":true,\"inHour\":1,\"inDay\":1}}",
+    "[2026-12-03T03:30:44.316Z] CORE_CALL feature-ops.autoReply args=[\"价格多少\",[{\"match\":\"价格\",\"reply\":\"已私信\"}]]",
+    "[2026-12-03T03:30:44.316Z] LOCAL_OK feature-ops.autoReply => {\"hit\":true,\"rule\":\"价格\",\"reply\":\"已私信\"}",
+    "[2026-12-03T03:30:44.316Z] CORE_CALL live-barrage.no_such_method args=[]",
+    "[2026-12-03T03:30:44.316Z] LOCAL_ERR live-barrage.no_such_method LOCAL_METHOD_UNKNOWN unknown method: live-barrage.no_such_method"
   ]
 }

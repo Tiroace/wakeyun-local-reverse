@@ -1,6 +1,6 @@
 {
   "kit": "feature-ops",
-  "at": "2026-12-03T01:40:25.605Z",
+  "at": "2026-12-03T03:30:44.256Z",
   "total": 4,
   "passed": 4,
   "cases": [
@@ -102,7 +102,7 @@
       "kit": "feature-ops",
       "name": "autoReply 关键词/正则命中",
       "ok": true,
-      "ms": 0,
+      "ms": 1,
       "value": {
         "keyword": {
           "hit": true,

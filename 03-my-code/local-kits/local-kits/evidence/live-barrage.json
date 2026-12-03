@@ -1,0 +1,83 @@
+{
+  "kit": "live-barrage",
+  "at": "2026-12-03T03:30:44.254Z",
+  "total": 5,
+  "passed": 5,
+  "cases": [
+    {
+      "kit": "live-barrage",
+      "name": "parseRoomRows 抽出 >=3 行弹幕",
+      "ok": true,
+      "ms": 1,
+      "value": [
+        {
+          "nickname": "小明",
+          "content": "这个价格真香",
+          "level": null
+        },
+        {
+          "nickname": "阿珍",
+          "content": "主播在哪发货",
+          "level": 12
+        },
+        {
+          "nickname": "老铁",
+          "content": "已经拍了",
+          "level": null
+        }
+      ]
+    },
+    {
+      "kit": "live-barrage",
+      "name": "parseRoomRows 忽略无内容块",
+      "ok": true,
+      "ms": 0,
+      "value": 0
+    },
+    {
+      "kit": "live-barrage",
+      "name": "normalizeFeed 归一化 2 个主播",
+      "ok": true,
+      "ms": 0,
+      "value": [
+        {
+          "roomId": "7350000000000000001",
+          "title": "深夜食堂",
+          "nickname": "老陈海鲜",
+          "secUid": "MS4wLjABAAAA1",
+          "onlineCount": 12000,
+          "webRid": "7350000000000000001",
+          "coverUrl": "https://x/1.jpg"
+        },
+        {
+          "roomId": "7350000000000000002",
+          "title": "海边赶海",
+          "nickname": "南澳岛辉哥",
+          "secUid": "MS4wLjABAAAA2",
+          "onlineCount": 3400,
+          "webRid": "7350000000000000002",
+          "coverUrl": ""
+        }
+      ]
+    },
+    {
+      "kit": "live-barrage",
+      "name": "extractRoomInfo 抽标题/在线/roomId",
+      "ok": true,
+      "ms": 0,
+      "value": {
+        "title": "直播间 - 老陈海鲜",
+        "nickname": "小明",
+        "onlineText": "",
+        "roomId": "7351234567890123456"
+      }
+    },
+    {
+      "kit": "live-barrage",
+      "name": "buildReflowUrl 合法/非法",
+      "ok": true,
+      "ms": 1,
+      "value": "https://live.douyin.com/7351234567890123456"
+    }
+  ]
+}

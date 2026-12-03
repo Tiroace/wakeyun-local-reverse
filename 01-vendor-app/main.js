@@ -44,6 +44,18 @@ try {
             offline: false
         });
     }
+    if (__a === 'op_sign' || __a === 'opsign' || __a === 'op-sign') {
+        var __now2 = Math.floor(Date.now() / 1000);
+        var __sig = 'localopsign' + __now2;
+        try { console.log('[MalLab] 本地签发 op_sign: ' + __sig); } catch (__e9) {}
+        return Promise.resolve({
+            valid: true, ok: true, success: true,
+            op_sign: __sig, opsign: __sig, sign: __sig, sig: __sig,
+            data: { op_sign: __sig, opsign: __sig, sign: __sig, sig: __sig, exp: __now2 + 180 },
+            opSign: __sig, op_sign_exp: __now2 + 180, exp: __now2 + 180,
+            offline: false
+        });
+    }
     if (__a && __a !== 'logout') {
         try { console.log('[MalLab] 本地阻断服务器下放请求: ' + __a); } catch (__e1) {}
         return Promise.resolve({ valid:false, ok:false, offline:true, code:'LOCAL_BLOCKED', msg:'该请求已被本地策略阻断: ' + __a });

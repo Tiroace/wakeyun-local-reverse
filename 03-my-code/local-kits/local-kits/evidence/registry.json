@@ -1,0 +1,52 @@
+{
+  "kit": "registry",
+  "at": "2026-12-03T03:30:44.258Z",
+  "total": 3,
+  "passed": 3,
+  "cases": [
+    {
+      "kit": "registry",
+      "name": "describe() 覆盖三个 kit",
+      "ok": true,
+      "ms": 0,
+      "value": {
+        "live-barrage": [
+          "parseRoomRows",
+          "normalizeFeed",
+          "extractRoomInfo",
+          "buildReflowUrl"
+        ],
+        "im-protocol": [
+          "buildMessage",
+          "signMessage",
+          "planSend",
+          "dryRun",
+          "pbParse",
+          "scanImMessagesFromBuffer",
+          "parseConversationListResponse"
+        ],
+        "feature-ops": [
+          "planLike",
+          "planFollow",
+          "planComment",
+          "autoReply",
+          "rateGate"
+        ]
+      }
+    },
+    {
+      "kit": "registry",
+      "name": "invoke(live-barrage.normalizeFeed)",
+      "ok": true,
+      "value": {
+        "count": 2
+      }
+    },
+    {
+      "kit": "registry",
+      "name": "未注册 kit 返回 LOCAL_KIT_UNKNOWN",
+      "ok": true,
+      "value": true
+    }
+  ]
+}

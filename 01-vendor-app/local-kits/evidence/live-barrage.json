@@ -1,6 +1,6 @@
 {
   "kit": "live-barrage",
-  "at": "2026-12-03T01:40:25.604Z",
+  "at": "2026-12-03T03:30:44.254Z",
   "total": 5,
   "passed": 5,
   "cases": [
@@ -64,7 +64,7 @@
       "kit": "live-barrage",
       "name": "extractRoomInfo 抽标题/在线/roomId",
       "ok": true,
-      "ms": 1,
+      "ms": 0,
       "value": {
         "title": "直播间 - 老陈海鲜",
         "nickname": "小明",
@@ -76,7 +76,7 @@
       "kit": "live-barrage",
       "name": "buildReflowUrl 合法/非法",
       "ok": true,
-      "ms": 0,
+      "ms": 1,
       "value": "https://live.douyin.com/7351234567890123456"
     }
   ]

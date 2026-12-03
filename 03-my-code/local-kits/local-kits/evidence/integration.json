@@ -1,0 +1,162 @@
+{
+  "at": "2026-12-03T03:30:44.317Z",
+  "node": "v26.13.1",
+  "app": "C:\\Users\\Administrator\\Desktop\\新建文件夹 (3)\\wakelab\\dist\\package\\resources\\app",
+  "logPath": "C:\\wk\\corecall.log",
+  "total": 11,
+  "passed": 11,
+  "failed": 0,
+  "ok": true,
+  "cases": [
+    {
+      "name": "live-barrage.parseRoomRows",
+      "kit": "live-barrage",
+      "fn": "parseRoomRows",
+      "ok": true,
+      "ms": 7,
+      "result": [
+        {
+          "nickname": "小明",
+          "content": "价格真香",
+          "level": 7
+        }
+      ]
+    },
+    {
+      "name": "live-barrage.normalizeFeed",
+      "kit": "live-barrage",
+      "fn": "normalizeFeed",
+      "ok": true,
+      "ms": 0,
+      "result": [
+        {
+          "roomId": "7350000000000000009",
+          "title": "深夜食堂",
+          "nickname": "老陈海鲜",
+          "secUid": "MS4wLjABAAAA9",
+          "onlineCount": 8000,
+          "webRid": "7350000000000000009",
+          "coverUrl": ""
+        }
+      ]
+    },
+    {
+      "name": "live-barrage.buildReflowUrl",
+      "kit": "live-barrage",
+      "fn": "buildReflowUrl",
+      "ok": true,
+      "ms": 0,
+      "result": "https://live.douyin.com/7350000000000000009"
+    },
+    {
+      "name": "im-protocol.buildMessage",
+      "kit": "im-protocol",
+      "fn": "buildMessage",
+      "ok": true,
+      "ms": 2,
+      "result": {
+        "type": "text",
+        "text": "你好 同城探店",
+        "emoticon": null,
+        "card": null,
+        "clientMsgId": "794f5064-30d1-4d7f-b679-148dde2c4fd3",
+        "createdAt": 1796268644314
+      }
+    },
+    {
+      "name": "im-protocol.dryRun",
+      "kit": "im-protocol",
+      "fn": "dryRun",
+      "ok": true,
+      "ms": 0,
+      "result": {
+        "ok": true,
+        "mode": "dry-run",
+        "sig": "aaab36a589af0cd31a383baa373de6ea",
+        "steps": 6,
+        "target": {
+          "secUid": "integration-target",
+          "nickname": ""
+        },
+        "text": "集成测试",
+        "at": 1796268644315
+      }
+    },
+    {
+      "name": "feature-ops.planFollow",
+      "kit": "feature-ops",
+      "fn": "planFollow",
+      "ok": true,
+      "ms": 1,
+      "result": {
+        "op": "follow",
+        "target": "integration-target",
+        "steps": [
+          {
+            "action": "open",
+            "selector": "[data-e2e=\"user-profile\"]"
+          },
+          {
+            "action": "click",
+            "selector": "[data-e2e=\"user-follow-btn\"]"
+          },
+          {
+            "action": "wait",
+            "ms": 1000
+          }
+        ],
+        "gate": {
+          "allowed": true,
+          "inHour": 1,
+          "inDay": 1
+        }
+      }
+    },
+    {
+      "name": "feature-ops.autoReply",
+      "kit": "feature-ops",
+      "fn": "autoReply",
+      "ok": true,
+      "ms": 0,
+      "result": {
+        "hit": true,
+        "rule": "价格",
+        "reply": "已私信"
+      }
+    },
+    {
+      "name": "unknown method 抛错",
+      "ok": true,
+      "value": "LOCAL_METHOD_UNKNOWN"
+    },
+    {
+      "name": "本次运行日志有 CORE_CALL",
+      "ok": true,
+      "value": 16
+    },
+    {
+      "name": "本次运行日志有 LOCAL_OK",
+      "ok": true,
+      "value": true
+    },
+    {
+      "name": "本次运行日志无 LOCAL_MISS",
+      "ok": true,
+      "value": false
+    }
+  ],
+  "logTail": [
+    "[2026-12-03T03:30:44.312Z] CORE_CALL live-barrage.buildReflowUrl args=[\"7350000000000000009\"]",
+    "[2026-12-03T03:30:44.312Z] LOCAL_OK live-barrage.buildReflowUrl => \"https://live.douyin.com/7350000000000000009\"",
+    "[2026-12-03T03:30:44.312Z] CORE_CALL im-protocol.buildMessage args=[{\"text\":\" 你好  同城探店 \"}]",
+    "[2026-12-03T03:30:44.314Z] LOCAL_OK im-protocol.buildMessage => {\"type\":\"text\",\"text\":\"你好 同城探店\",\"emoticon\":null,\"card\":null,\"clientMsgId\":\"794f5064-30d1-4d7f-b679-148dde2c4fd3\",\"createdAt\":1796268644314}",
+    "[2026-12-03T03:30:44.315Z] CORE_CALL im-protocol.dryRun args=[{\"target\":{\"secUid\":\"integration-target\",\"nickname\":\"\"},\"message\":{\"type\":\"text\",\"text\":\"集成测试\",\"emoticon\":null,\"card\":null,\"clientMsgId\":\"7c3baa87-342e-432f-966a-ec4ab34ab69d\",\"createdAt\":1796268644315},\"sig\":\"aaab36a589af0cd31a383baa373de6ea\",\"steps\":[{\"action\":\"open\",\"selector\":\"[data-e2e=\\\"user-",
+    "[2026-12-03T03:30:44.315Z] LOCAL_OK im-protocol.dryRun => {\"ok\":true,\"mode\":\"dry-run\",\"sig\":\"aaab36a589af0cd31a383baa373de6ea\",\"steps\":6,\"target\":{\"secUid\":\"integration-target\",\"nickname\":\"\"},\"text\":\"集成测试\",\"at\":1796268644315}",
+    "[2026-12-03T03:30:44.315Z] CORE_CALL feature-ops.planFollow args=[{\"secUid\":\"integration-target\"}]",
+    "[2026-12-03T03:30:44.316Z] LOCAL_OK feature-ops.planFollow => {\"op\":\"follow\",\"target\":\"integration-target\",\"steps\":[{\"action\":\"open\",\"selector\":\"[data-e2e=\\\"user-profile\\\"]\"},{\"action\":\"click\",\"selector\":\"[data-e2e=\\\"user-follow-btn\\\"]\"},{\"action\":\"wait\",\"ms\":1000}],\"gate\":{\"allowed\":true,\"inHour\":1,\"inDay\":1}}",
+    "[2026-12-03T03:30:44.316Z] CORE_CALL feature-ops.autoReply args=[\"价格多少\",[{\"match\":\"价格\",\"reply\":\"已私信\"}]]",
+    "[2026-12-03T03:30:44.316Z] LOCAL_OK feature-ops.autoReply => {\"hit\":true,\"rule\":\"价格\",\"reply\":\"已私信\"}",
+    "[2026-12-03T03:30:44.316Z] CORE_CALL live-barrage.no_such_method args=[]",
+    "[2026-12-03T03:30:44.316Z] LOCAL_ERR live-barrage.no_such_method LOCAL_METHOD_UNKNOWN unknown method: live-barrage.no_such_method"
+  ]
+}

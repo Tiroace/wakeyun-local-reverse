@@ -1,5 +1,29 @@
 # 源码包说明（SOURCE）
 
+> 最近更新：2026-12-03 （第二轮：采集/监控/私信本地化打通后的完整快照）
+
+| 目录 | 是什么 | 能不能读 |
+|---|---|---|
+| `01-vendor-app/` | 原厂应用代码（含本项目打的本地化补丁） | ⚠️ 混淆过 |
+| `02-vendor-deobfuscated/` | 去混淆版本 | ✅ |
+| `03-my-code/` | 本地化实现：license 放行、local-kits、server-files 补件、补丁脚本 | ✅ |
+| `04-tools/` | asar 打包器 / fuse 开关 / 卡密签发 | ✅ |
+| `05-local-pipeline/` | 独立采集管线 + 本地桥 + 独立监控器 | ✅ |
+| `06-docs/` | 交付说明 / 验证台账 / 密钥表 | ✅ |
+| `07-gui-test/` | GUI 自动化测试与页面遍历工具 | ✅ |
+
+## 本轮新增（第二轮）
+
+- `05-local-pipeline/bridge.js` 本地代理桥：页面上下文取数，绕开 op_sign
+- `05-local-pipeline/collect-via-bridge.js` 一条命令采集作者全部作品并入库
+- `05-local-pipeline/monitor-local.js` 独立监控器：轮询作品→抓评论→关键词过滤→去重→导 Excel
+- `05-local-pipeline/resolve-kouling.js` 抖音分享口令解析（整段口令→作者主页/作品ID）
+- `03-my-code/server-files/core-kit/` 三个协议补件（new-api / web-protocol / ticket-guard）
+- `03-my-code/local-kits/protocol-impl.js` 把协议方法接到补件（含 buildAwemeDetailQuery 等）
+- `03-my-code/patch-crawl-bridge.js` / `patch-intercept.js` 让界面按钮改走本地桥
+- `07-gui-test/` 全套 GUI 自动化（probe / walkthrough / deob 工具）
+
+---
 这份包把「这个应用到底由什么组成」摊开给你看。分四类：
 
 | 目录 | 是什么 | 能不能读 |
