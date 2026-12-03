@@ -11,11 +11,12 @@
 const barrage = require('./barrage');
 const im = require('./im');
 const ops = require('./ops');
+const proto = require('./protocol-impl');
 
 const KITS = {
     'live-barrage': barrage,
     'im-protocol': im,
-    'feature-ops': ops
+    'feature-ops': Object.assign({}, ops, proto)
 };
 
 /**
